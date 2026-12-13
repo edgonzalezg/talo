@@ -4,7 +4,7 @@ import type { AppManifest } from "@/shared/lib/app-manifest";
 export const storeManifest: AppManifest = {
   id: "store",
   title: "Store",
-  description: "Catalog products, incoming orders and repeat buyers.",
+  description: "What you sell, who buys it and what to send.",
   href: "/store",
   icon: StorefrontIcon,
 };
