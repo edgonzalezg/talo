@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
 test.describe("invoices", () => {
-  test.beforeEach(({ page }) => page.goto("/northfold/invoices"));
+  test.beforeEach(({ page }) => page.goto("/talo/invoices"));
 
   test("marks a late invoice as paid and undoes it", async ({ page }) => {
     await expect(page.getByText("$17,380.00 open")).toBeVisible();
@@ -26,7 +26,7 @@ test.describe("invoices", () => {
     await expect(dialog.getByText("$449.00")).toBeVisible();
     await dialog.getByRole("button", { name: "Save draft" }).click();
     await expect(
-      page.getByRole("article", { name: "Invoice NF-2048" }),
+      page.getByRole("article", { name: "Invoice TL-2048" }),
     ).toContainText("Alder Works");
   });
 
@@ -34,14 +34,14 @@ test.describe("invoices", () => {
     const download = page.waitForEvent("download");
     await page.getByRole("button", { name: "Download PDF" }).click();
     const file = await download;
-    expect(file.suggestedFilename()).toBe("NF-2041.pdf");
+    expect(file.suggestedFilename()).toBe("TL-2041.pdf");
     const content = await readFile(await file.path());
     expect(content.subarray(0, 5).toString()).toBe("%PDF-");
   });
 });
 
 test("billing confirms the price before it switches plan", async ({ page }) => {
-  await page.goto("/northfold/billing");
+  await page.goto("/talo/billing");
   await page.getByRole("button", { name: /^Yearly/ }).click();
   await page.getByRole("button", { name: "Switch to Company" }).click();
   const dialog = page.getByRole("dialog", { name: "Switch to Company?" });
@@ -51,7 +51,7 @@ test("billing confirms the price before it switches plan", async ({ page }) => {
 });
 
 test("an expense is sent, approved and undone", async ({ page }) => {
-  await page.goto("/northfold/expenses");
+  await page.goto("/talo/expenses");
   await expect(page.getByText("$492.70 waiting")).toBeVisible();
   await page.getByRole("button", { name: "New expense" }).click();
   const dialog = page.getByRole("dialog", { name: "New expense" });
@@ -68,7 +68,7 @@ test("an expense is sent, approved and undone", async ({ page }) => {
 });
 
 test("analytics shows the same period as a table", async ({ page }) => {
-  await page.goto("/northfold/analytics");
+  await page.goto("/talo/analytics");
   await page.getByRole("button", { name: "30 days" }).click();
   await page.getByRole("button", { name: "Show as table" }).click();
   const table = page.getByRole("table", { name: "Revenue by date" });

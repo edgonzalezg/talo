@@ -22,9 +22,9 @@ test("the menu drawer opens another page and closes", async ({ page }) => {
 });
 
 test("an invoice opens over the list and goes back", async ({ page }) => {
-  await page.goto("/northfold/invoices");
+  await page.goto("/talo/invoices");
   await page.getByRole("button", { name: /Harbour & Pine/ }).click();
-  await expect(page.getByRole("article", { name: "Invoice NF-2046" })).toBeVisible();
+  await expect(page.getByRole("article", { name: "Invoice TL-2046" })).toBeVisible();
   await page.getByRole("button", { name: "All invoices" }).click();
   await expect(page.getByRole("list", { name: "Invoices" })).toBeVisible();
 });

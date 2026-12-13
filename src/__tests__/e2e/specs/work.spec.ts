@@ -20,7 +20,9 @@ async function typeInto(page: Page, field: Locator, keys: string) {
 }
 
 test.describe("board", () => {
-  test.beforeEach(({ page }) => page.goto("/northfold/board"));
+  test.beforeEach(({ page }) =>
+    page.goto("/talo/board", { waitUntil: "networkidle" }),
+  );
 
   test("moves a card to another stage with the mouse", async ({ page }) => {
     const review = page.getByRole("region", { name: "In review" });
@@ -55,7 +57,7 @@ test.describe("board", () => {
 });
 
 test.describe("schedule", () => {
-  test.beforeEach(({ page }) => page.goto("/northfold/schedule"));
+  test.beforeEach(({ page }) => page.goto("/talo/schedule"));
 
   test("creates an event and shows it in the month", async ({ page }) => {
     await page.getByRole("button", { name: "Add event" }).click();
@@ -85,11 +87,11 @@ test.describe("schedule", () => {
 });
 
 test("the inbox reads, answers and archives a conversation", async ({ page }) => {
-  await page.goto("/northfold/inbox");
+  await page.goto("/talo/inbox");
   await expect(page.getByText("2 unread")).toBeVisible();
   await page.getByRole("button", { name: /Joost de Wit/ }).click();
   await expect(page.getByText("1 unread")).toBeVisible();
-  const thread = page.getByRole("article", { name: "Invoice NF-2041" });
+  const thread = page.getByRole("article", { name: "Invoice TL-2041" });
   await thread.getByRole("textbox").fill("Thank you, here it is again.");
   await page.keyboard.press("Control+Enter");
   await expect(
@@ -100,10 +102,10 @@ test("the inbox reads, answers and archives a conversation", async ({ page }) =>
 });
 
 test("the assistant answers with data from the workspace", async ({ page }) => {
-  await page.goto("/northfold/assistant");
+  await page.goto("/talo/assistant");
   await page.getByRole("button", { name: "Which invoices are late?" }).click();
   const log = page.getByRole("log");
-  await expect(log.getByRole("cell", { name: "NF-2041" })).toBeVisible();
+  await expect(log.getByRole("cell", { name: "TL-2041" })).toBeVisible();
   await expect(log.getByText("Sample answer, no model is connected.")).toBeVisible();
   const threads = page.getByRole("complementary", { name: "Threads" });
   await threads.getByRole("button", { name: "New thread" }).first().click();
@@ -111,5 +113,5 @@ test("the assistant answers with data from the workspace", async ({ page }) => {
   await threads
     .getByRole("button", { name: "Which invoices are late?" })
     .click();
-  await expect(log.getByRole("cell", { name: "NF-2041" })).toBeVisible();
+  await expect(log.getByRole("cell", { name: "TL-2041" })).toBeVisible();
 });

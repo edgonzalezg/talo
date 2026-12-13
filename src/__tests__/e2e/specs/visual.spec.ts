@@ -12,10 +12,10 @@ interface Look {
 async function openWith(page: Page, path: string, look: Look) {
   const { theme = "synergy", overrides = {} } = look;
   const { scheme = "light", sidebar = "expanded" } = look;
-  const state = { scheme, sidebar, looks: { northfold: { theme, overrides } } };
+  const state = { scheme, sidebar, looks: { talo: { theme, overrides } } };
   await stubMapTiles(page);
   await page.addInitScript((value) => {
-    localStorage.setItem("northfold.preferences", value);
+    localStorage.setItem("talo.preferences", value);
   }, JSON.stringify({ state, version: 1 }));
   await page.goto(path, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
@@ -33,17 +33,17 @@ for (const { path, title } of routes) {
   }
 }
 
-for (const theme of ["moss", "harbor", "ink"]) {
+for (const theme of ["obsidian", "slate", "carbon", "meridian", "moss", "harbor", "ink"]) {
   for (const scheme of ["light", "dark"] as const) {
     test(`theme ${theme}, ${scheme}`, async ({ page }) => {
-      await openWith(page, "/northfold/invoices", { theme, scheme });
+      await openWith(page, "/talo/invoices", { theme, scheme });
       await expect(page).toHaveScreenshot();
     });
   }
 }
 
 test("overrides on top of a theme", async ({ page }) => {
-  await openWith(page, "/northfold/board", {
+  await openWith(page, "/talo/board", {
     overrides: {
       accent: "orange",
       heading: "serif",
@@ -57,6 +57,6 @@ test("overrides on top of a theme", async ({ page }) => {
 });
 
 test("collapsed sidebar", async ({ page }) => {
-  await openWith(page, "/northfold", { sidebar: "collapsed" });
+  await openWith(page, "/talo", { sidebar: "collapsed" });
   await expect(page).toHaveScreenshot();
 });

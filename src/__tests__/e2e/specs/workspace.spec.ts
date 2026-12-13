@@ -2,15 +2,15 @@ import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
 test.describe("teams", () => {
-  test.beforeEach(({ page }) => page.goto("/northfold/teams"));
+  test.beforeEach(({ page }) => page.goto("/talo/teams"));
 
   test("invites a person once", async ({ page }) => {
     const dialog = page.getByRole("dialog", { name: "Invite someone" });
     await page.getByRole("button", { name: "Invite" }).click();
-    await dialog.getByLabel("Email").fill("owen@northfold.example");
+    await dialog.getByLabel("Email").fill("owen@talo.example");
     await dialog.getByRole("button", { name: "Invite" }).click();
     await expect(dialog.getByText("already in the workspace")).toBeVisible();
-    await dialog.getByLabel("Email").fill("lena@northfold.example");
+    await dialog.getByLabel("Email").fill("lena@talo.example");
     await dialog.getByRole("button", { name: "Invite" }).click();
     await expect(page.getByText("9 of 12 seats")).toBeVisible();
     await expect(page.getByText("Invitation pending")).toBeVisible();
@@ -30,7 +30,7 @@ test.describe("teams", () => {
 });
 
 test("the vault stores an added file and gives it back", async ({ page }) => {
-  await page.goto("/northfold/vault");
+  await page.goto("/talo/vault");
   await page.getByRole("button", { name: /^Contracts/ }).click();
   await page.locator('input[type="file"]').setInputFiles({
     name: "terms.txt",
@@ -45,7 +45,7 @@ test("the vault stores an added file and gives it back", async ({ page }) => {
 });
 
 test("appearance choices apply at once and survive a reload", async ({ page }) => {
-  await page.goto("/northfold/settings");
+  await page.goto("/talo/settings");
   const root = page.locator("html");
   await page.getByRole("radio", { name: /Moss/ }).click();
   await page

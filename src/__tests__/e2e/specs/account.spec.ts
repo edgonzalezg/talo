@@ -30,7 +30,7 @@ test("a new workspace gets an address and the chosen look", async ({ page }) => 
   await page.getByRole("radio", { name: /Moss/ }).click();
   await page.getByRole("button", { name: "Next" }).click();
   await page.getByRole("button", { name: "Open the workspace" }).click();
-  await expect(page).toHaveURL(/\/northfold$/);
+  await expect(page).toHaveURL(/\/talo$/);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "moss");
 });
 
@@ -38,7 +38,7 @@ for (const name of ["Profile", "Security", "Notifications", "API keys"]) {
   test(`settings open on ${name} without errors`, async ({ page }) => {
     const problems: string[] = [];
     page.on("pageerror", (error) => problems.push(error.message));
-    await page.goto("/northfold/settings");
+    await page.goto("/talo/settings");
     const link = page
       .getByRole("navigation", { name: "Settings" })
       .getByRole("link", { name });
@@ -51,7 +51,7 @@ for (const name of ["Profile", "Security", "Notifications", "API keys"]) {
 }
 
 test("a key is shown once and asks before it is revoked", async ({ page }) => {
-  await page.goto("/northfold/settings/keys");
+  await page.goto("/talo/settings/keys");
   await page.getByRole("button", { name: "New key" }).click();
   await page.getByRole("textbox", { name: "Name" }).fill("Shop");
   await page.getByRole("button", { name: "Create key" }).click();

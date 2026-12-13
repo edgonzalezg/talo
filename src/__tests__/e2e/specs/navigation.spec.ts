@@ -36,13 +36,13 @@ test("a workspace outside the account does not open", async ({ page }) => {
 });
 
 test("changes in one workspace stay out of the others", async ({ page }) => {
-  await page.goto("/northfold/board");
+  await page.goto("/talo/board");
   const card = page.getByRole("button", { name: /^Bulk actions/ });
   await card.click({ button: "right" });
   await page.getByRole("menuitem", { name: "Delete" }).click();
   await expect(card).toBeHidden();
 
-  await page.getByRole("button", { name: /Northfold/ }).first().click();
+  await page.getByRole("button", { name: /Talo/ }).first().click();
   await page.getByRole("menuitem", { name: /Harbour & Pine/ }).click();
   await expect(page).toHaveURL(/\/harbour-pine/);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "harbor");
