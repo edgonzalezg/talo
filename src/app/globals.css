@@ -2,6 +2,7 @@
 @import "tailwindcss";
 @import "../shared/theme/generated/index.css";
 
+@source "../";
 @source "../../node_modules/streamdown/dist";
 
 @custom-variant rail (&:is([data-sidebar="collapsed"] .app-rail, [data-sidebar="collapsed"] .app-rail *));
