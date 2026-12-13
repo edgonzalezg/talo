@@ -13,7 +13,6 @@ import { Drawer } from "@/shared/ui/drawer";
 import { Field, Input } from "@/shared/ui/field";
 import { FormNumberField, FormSelect } from "@/shared/ui/form-fields";
 import { PickList } from "@/shared/ui/pick-list";
-import { Progress } from "@/shared/ui/progress";
 import { ScrollArea } from "@/shared/ui/scroll-area";
 import { Segmented } from "@/shared/ui/segmented";
 import { Sheet, SheetBar, SheetSection } from "@/shared/ui/sheet";
@@ -179,7 +178,10 @@ export function Logistics() {
               </h2>
             </div>
             <div className="flex items-center gap-3">
-              <span className="text-sm text-ink-subtle">ETA: {selected.eta}</span>
+              <span className="text-sm tabular-nums text-ink-subtle">
+                {Math.round(((selected.stage + 1) / deliveryStages.length) * 100)}%
+                {" · "}ETA: {selected.eta}
+              </span>
               {selected.stage < deliveryStages.length - 1 && (
                 <Button
                   size="sm"
@@ -194,11 +196,6 @@ export function Logistics() {
               )}
             </div>
           </div>
-          <Progress
-            label="Route completion"
-            value={Math.round(((selected.stage + 1) / deliveryStages.length) * 100)}
-            tone={selected.status === "delivered" ? "success" : "accent"}
-          />
           <Stepper
             steps={deliveryStages}
             current={selected.stage}
