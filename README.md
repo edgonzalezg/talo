@@ -18,6 +18,7 @@
   <img alt="Base UI" src="https://img.shields.io/badge/Base%20UI-1.9-444CE7?style=flat-square" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript" />
   <img alt="Docker" src="https://img.shields.io/badge/Docker-Standalone-2496ED?style=flat-square&logo=docker" />
+  <a href="https://buymeacoffee.com/edggdev"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20Talo-000?style=flat-square&logo=buymeacoffee&logoColor=white" /></a>
 </p>
 
 <p>
@@ -178,6 +179,12 @@ pnpm cf:deploy
 - [**CLAUDE.md**](CLAUDE.md) — Architecture boundaries, engineering conventions and agent rules
 - [**docs/design.md**](docs/design.md) — Visual principles, theme tokens, layout restraint and interaction standards
 - [**docs/todo.md**](docs/todo.md) — Completed checklist and reference inspirations
+
+---
+
+## Support
+
+Talo is free. If it saves you time, you can [buy me a coffee](https://buymeacoffee.com/edggdev).
 
 ---
 
