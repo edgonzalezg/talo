@@ -24,12 +24,7 @@ export const useLogistics = createTenantStore<LogisticsState>((tenantId) => (set
     set(({ shipments }) => ({
       shipments: shipments.map((shipment) =>
         shipment.id === id
-          ? {
-              ...shipment,
-              stage,
-              status: statusForStage(stage),
-              eta: stage >= 3 ? "Delivered Dec 14" : shipment.eta,
-            }
+          ? { ...shipment, stage, status: statusForStage(stage) }
           : shipment,
       ),
     })),

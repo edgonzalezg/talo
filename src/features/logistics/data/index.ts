@@ -14,7 +14,7 @@ export const initialShipments: Record<TenantId, readonly Shipment[]> = {
     { id: "sh-1", code: "TL-DEL-904", recipient: "Fjordline Logistics", carrier: "Nordic Freight", origin: "copenhagen", destination: "bergen", eta: "Dec 15, 14:00", stage: 1, status: "in-transit", weightKg: 42 },
     { id: "sh-2", code: "TL-DEL-903", recipient: "Baltic Coldchain", carrier: "Scandia Cargo", origin: "copenhagen", destination: "gdansk", eta: "Dec 14, 17:30", stage: 2, status: "customs", weightKg: 68 },
     { id: "sh-3", code: "TL-DEL-901", recipient: "Atelier Rhone", carrier: "EuroRail Express", origin: "rotterdam", destination: "lyon", eta: "Dec 16, 10:00", stage: 1, status: "in-transit", weightKg: 19 },
-    { id: "sh-4", code: "TL-DEL-898", recipient: "Caledonia Press", carrier: "NorthSea Air", origin: "copenhagen", destination: "edinburgh", eta: "Delivered Dec 12", stage: 3, status: "delivered", weightKg: 14 },
+    { id: "sh-4", code: "TL-DEL-898", recipient: "Caledonia Press", carrier: "NorthSea Air", origin: "copenhagen", destination: "edinburgh", eta: "Dec 12, 11:00", stage: 3, status: "delivered", weightKg: 14 },
   ],
   "harbour-pine": [
     { id: "hp-sh1", code: "HP-DEL-418", recipient: "Alder Hotels", carrier: "TimberLine", origin: "bergen", destination: "stockholm", eta: "Dec 15, 11:00", stage: 1, status: "in-transit", weightKg: 420 },

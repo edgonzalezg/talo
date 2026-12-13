@@ -1,25 +1,20 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
 import { PlusIcon } from "@phosphor-icons/react";
 import dynamic from "next/dynamic";
 import { useState } from "react";
-import { useForm } from "react-hook-form";
 import { toast } from "sonner";
-import { z } from "zod";
-import { cities, type CityId, cityIds } from "@/shared/customers/types";
+import { cities } from "@/shared/customers/types";
 import { Button } from "@/shared/ui/button";
-import { Drawer } from "@/shared/ui/drawer";
-import { Field, Input } from "@/shared/ui/field";
-import { FormNumberField, FormSelect } from "@/shared/ui/form-fields";
+import { EmptyState } from "@/shared/ui/empty-state";
 import { PickList } from "@/shared/ui/pick-list";
 import { ScrollArea } from "@/shared/ui/scroll-area";
 import { Segmented } from "@/shared/ui/segmented";
-import { Sheet, SheetBar, SheetSection } from "@/shared/ui/sheet";
+import { Sheet, SheetBar } from "@/shared/ui/sheet";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { Status, type StatusTone } from "@/shared/ui/status";
-import { Stepper } from "@/shared/ui/stepper";
-import { deliveryStages } from "./data";
+import { ShipmentDetail } from "./components/shipment-detail";
+import { ShipmentDrawer } from "./components/shipment-drawer";
 import { useLogistics } from "./model/store";
 import type { DeliveryStatus } from "./model/types";
 
@@ -28,107 +23,46 @@ const RouteMap = dynamic(() => import("./components/route-map"), {
   loading: () => <Skeleton className="h-full min-h-96 rounded-none" />,
 });
 
-type StatusFilter = "all" | DeliveryStatus;
+const states: Record<DeliveryStatus, { label: string; tone: StatusTone }> = {
+  "in-transit": { label: "In transit", tone: "accent" },
+  customs: { label: "At the hub", tone: "warning" },
+  delivered: { label: "Delivered", tone: "success" },
+};
 
-const statusFilters: readonly { value: StatusFilter; label: string }[] = [
+const filters = [
   { value: "all", label: "All" },
-  { value: "in-transit", label: "In transit" },
-  { value: "customs", label: "Hub" },
-  { value: "delivered", label: "Delivered" },
-];
+  { value: "in-transit", label: states["in-transit"].label },
+  { value: "customs", label: states.customs.label },
+  { value: "delivered", label: states.delivered.label },
+] as const;
 
-const statusTone: Record<DeliveryStatus, StatusTone> = {
-  "in-transit": "accent",
-  customs: "warning",
-  delivered: "success",
-};
-
-const statusLabel: Record<DeliveryStatus, string> = {
-  "in-transit": "In transit",
-  customs: "Hub clearance",
-  delivered: "Delivered",
-};
-
-const shipmentSchema = z.object({
-  recipient: z.string().trim().min(2, "Enter recipient company"),
-  carrier: z.string().trim().min(2, "Enter carrier name"),
-  origin: z.enum(cityIds),
-  destination: z.enum(cityIds),
-  weightKg: z.number().min(1, "Enter parcel weight in kg"),
-});
-
-type ShipmentValues = z.infer<typeof shipmentSchema>;
-
-const cityOptions = cityIds.map((id) => ({
-  value: id,
-  label: `${cities[id].name}, ${cities[id].country}`,
-}));
-
-/** Delivery route tracker combining MapLibre arcs with milestone controls. */
+/** Deliveries on the map, with the step each one has reached. */
 export function Logistics() {
-  const { shipments, setStage, addShipment } = useLogistics();
-  const [filter, setFilter] = useState<StatusFilter>("all");
-  const [selectedId, setSelectedId] = useState<string>(shipments[0]?.id ?? "");
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const { shipments, addShipment } = useLogistics();
+  const [filter, setFilter] = useState<DeliveryStatus | "all">("all");
+  const [selectedId, setSelectedId] = useState(shipments[0]?.id);
+  const [adding, setAdding] = useState(false);
 
-  const visible =
-    filter === "all"
-      ? shipments
-      : shipments.filter((item) => item.status === filter);
-  const selected =
-    visible.find((item) => item.id === selectedId) ?? visible[0];
-
-  const {
-    register,
-    control,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm<ShipmentValues>({
-    resolver: zodResolver(shipmentSchema),
-    defaultValues: {
-      recipient: "",
-      carrier: "Nordic Freight",
-      origin: "copenhagen",
-      destination: "amsterdam",
-      weightKg: 24,
-    },
-  });
-
-  const submit = handleSubmit((values) => {
-    const id = `sh-${crypto.randomUUID()}`;
-    addShipment({
-      id,
-      code: `DEL-${910 + shipments.length}`,
-      recipient: values.recipient,
-      carrier: values.carrier,
-      origin: values.origin as CityId,
-      destination: values.destination as CityId,
-      eta: "Dec 17, 15:00",
-      stage: 0,
-      status: "in-transit",
-      weightKg: values.weightKg,
-    });
-    setSelectedId(id);
-    setDrawerOpen(false);
-    reset();
-    toast(`Scheduled delivery to ${cities[values.destination].name}`);
-  });
+  const visible = shipments.filter(
+    ({ status }) => filter === "all" || status === filter,
+  );
+  const selected = visible.find(({ id }) => id === selectedId) ?? visible[0];
+  const moving = shipments.filter(({ status }) => status !== "delivered").length;
 
   return (
     <Sheet>
       <SheetBar
-        title="Active routes"
-        meta={`${shipments.length} deliveries tracked`}
+        title={`${moving} on the way`}
+        meta={`${shipments.length - moving} delivered`}
       >
         <Segmented
-          label="Filter deliveries"
+          label="State"
           value={filter}
           onValueChange={setFilter}
-          options={statusFilters}
+          options={filters}
         />
-        <Button variant="primary" onClick={() => setDrawerOpen(true)}>
-          <PlusIcon size={15} aria-hidden />
+        <Button variant="primary" onClick={() => setAdding(true)}>
+          <PlusIcon size={16} aria-hidden />
           New delivery
         </Button>
       </SheetBar>
@@ -139,118 +73,44 @@ export function Logistics() {
           onSelect={setSelectedId}
         />
         <ScrollArea axis="y" className="border-line max-lg:border-t lg:border-s">
-          <PickList
-            label="Deliveries"
-            items={visible}
-            selectedId={selected?.id}
-            onSelect={setSelectedId}
-            renderItem={(item) => (
-              <div className="space-y-1">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-medium text-ink">{item.recipient}</span>
-                  <span className="font-mono text-xs text-ink-subtle">
-                    {item.code}
+          {visible.length > 0 ? (
+            <PickList
+              label="Deliveries"
+              items={visible}
+              selectedId={selected?.id}
+              onSelect={setSelectedId}
+              renderItem={({ recipient, origin, destination, status }) => (
+                <span className="grid gap-1">
+                  <span className="font-medium text-ink">{recipient}</span>
+                  <span className="flex items-center justify-between gap-2 text-xs text-ink-subtle">
+                    {cities[origin].name} to {cities[destination].name}
+                    <Status tone={states[status].tone}>
+                      {states[status].label}
+                    </Status>
                   </span>
-                </div>
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="text-ink-subtle">
-                    {cities[item.origin].name} &rarr; {cities[item.destination].name}
-                  </span>
-                  <Status tone={statusTone[item.status]}>
-                    {statusLabel[item.status]}
-                  </Status>
-                </div>
-              </div>
-            )}
-          />
+                </span>
+              )}
+            />
+          ) : (
+            <EmptyState
+              title="No deliveries here"
+              description="Nothing has this state right now."
+            />
+          )}
         </ScrollArea>
       </div>
-      {selected && (
-        <SheetSection className="space-y-5">
-          <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <div>
-              <p className="font-mono text-xs text-ink-subtle">
-                {selected.code} · {selected.carrier} · {selected.weightKg} kg
-              </p>
-              <h2 className="mt-1 text-lg">
-                {selected.recipient} ({cities[selected.origin].name} to{" "}
-                {cities[selected.destination].name})
-              </h2>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="text-sm tabular-nums text-ink-subtle">
-                {Math.round(((selected.stage + 1) / deliveryStages.length) * 100)}%
-                {" · "}ETA: {selected.eta}
-              </span>
-              {selected.stage < deliveryStages.length - 1 && (
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => {
-                    setStage(selected.id, selected.stage + 1);
-                    toast(`Advanced ${selected.code} to next milestone`);
-                  }}
-                >
-                  Advance stage
-                </Button>
-              )}
-            </div>
-          </div>
-          <Stepper
-            steps={deliveryStages}
-            current={selected.stage}
-            onStepClick={(stage) => setStage(selected.id, stage)}
-          />
-        </SheetSection>
-      )}
-      <Drawer
-        open={drawerOpen}
-        onOpenChange={setDrawerOpen}
-        title="Schedule delivery"
-      >
-        <form onSubmit={submit} className="flex flex-1 flex-col gap-4 p-6">
-          <Field label="Recipient" required error={errors.recipient?.message}>
-            <Input {...register("recipient")} placeholder="Nordic Print House" />
-          </Field>
-          <Field label="Carrier" required error={errors.carrier?.message}>
-            <Input {...register("carrier")} placeholder="Nordic Freight" />
-          </Field>
-          <FormSelect
-            control={control}
-            name="origin"
-            label="Origin city"
-            required
-            options={cityOptions}
-          />
-          <FormSelect
-            control={control}
-            name="destination"
-            label="Destination city"
-            required
-            options={cityOptions}
-          />
-          <FormNumberField
-            control={control}
-            name="weightKg"
-            label="Weight (kg)"
-            min={1}
-            steppers
-            required
-          />
-          <div className="mt-auto flex justify-end gap-2 border-t border-line pt-4">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setDrawerOpen(false)}
-            >
-              Cancel
-            </Button>
-            <Button type="submit" variant="primary">
-              Create delivery
-            </Button>
-          </div>
-        </form>
-      </Drawer>
+      {selected && <ShipmentDetail shipment={selected} />}
+      <ShipmentDrawer
+        open={adding}
+        onOpenChange={setAdding}
+        nextCode={`DEL-${910 + shipments.length}`}
+        onSave={(shipment) => {
+          addShipment(shipment);
+          setFilter("all");
+          setSelectedId(shipment.id);
+          toast(`Delivery to ${cities[shipment.destination].name} created`);
+        }}
+      />
     </Sheet>
   );
 }
