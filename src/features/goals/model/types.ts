@@ -1,4 +1,10 @@
-export type GoalStatus = "on-track" | "at-risk" | "completed";
+export const goalStates = [
+  { value: "on-track", label: "On track" },
+  { value: "at-risk", label: "At risk" },
+  { value: "completed", label: "Completed" },
+] as const;
+
+export type GoalStatus = (typeof goalStates)[number]["value"];
 
 export interface KeyResult {
   id: string;

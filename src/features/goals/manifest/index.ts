@@ -4,7 +4,7 @@ import type { AppManifest } from "@/shared/lib/app-manifest";
 export const goalsManifest: AppManifest = {
   id: "goals",
   title: "Goals",
-  description: "Quarterly objectives and the measurable results behind them.",
+  description: "What you want to reach this quarter and how far you are.",
   href: "/goals",
   icon: TargetIcon,
 };
