@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { activities } from "@/features/activity/data";
 import { filterActivities, groupByDay, toCsv } from "@/features/activity/model/history";
 
-const items = activities.northfold;
+const items = activities.talo;
 
 describe("history", () => {
   it("combines person and kind", () => {

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { customersByTenant } from "@/shared/customers/data";
 import { filterContacts, filterCustomers } from "@/features/directory/model/filter";
 
-const customers = customersByTenant.northfold;
+const customers = customersByTenant.talo;
 
 describe("filterCustomers", () => {
   it("searches by city as well as by name", () => {

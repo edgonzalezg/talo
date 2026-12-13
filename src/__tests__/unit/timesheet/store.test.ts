@@ -3,7 +3,7 @@ import { summarizeHours, useTimesheet } from "@/features/timesheet/model/store";
 
 describe("timesheet store", () => {
   it("summarizes billable and total hours and updates entry statuses", () => {
-    const store = useTimesheet.forTenant("northfold");
+    const store = useTimesheet.forTenant("talo");
     const before = summarizeHours(store.getState().entries);
     expect(before.total).toBeGreaterThan(before.billable);
     const draft = store.getState().entries.find((item) => item.status === "draft")!;

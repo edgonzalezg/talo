@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { tenants } from "@/shared/tenancy/tenants";
 import { isLastOwner, useTeams } from "@/features/teams/model/store";
 
-const teams = useTeams.forTenant("northfold");
+const teams = useTeams.forTenant("talo");
 const initial = teams.getState();
 
 beforeEach(() => teams.setState(initial, true));
@@ -11,9 +11,9 @@ describe("useTeams", () => {
   it("adds invitations as pending members", () => {
     teams
       .getState()
-      .invite({ email: "new@northfold.example", role: "guest", team: "Product" });
+      .invite({ email: "new@talo.example", role: "guest", team: "Product" });
     expect(teams.getState().members.at(-1)).toMatchObject({
-      email: "new@northfold.example",
+      email: "new@talo.example",
       role: "guest",
       lastActive: null,
     });

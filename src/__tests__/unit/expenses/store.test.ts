@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { sumExpenses, useExpenses } from "@/features/expenses/model/store";
 
 it("moves the amount from waiting to approved", () => {
-  const store = useExpenses.forTenant("northfold");
+  const store = useExpenses.forTenant("talo");
   const before = store.getState().expenses;
   store.getState().setState("e3", "approved");
   const after = store.getState().expenses;

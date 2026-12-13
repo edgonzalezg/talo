@@ -3,7 +3,7 @@ import { useRoles } from "@/features/roles/model/store";
 
 describe("roles store", () => {
   it("keeps owner locked and toggles permissions on other roles", () => {
-    const store = useRoles.forTenant("northfold");
+    const store = useRoles.forTenant("talo");
     const ownerCount = store.getState().roles.find((r) => r.id === "role-owner")!.permissions.length;
     store.getState().togglePermission("role-owner", "work.read");
     expect(store.getState().roles.find((r) => r.id === "role-owner")!.permissions).toHaveLength(ownerCount);

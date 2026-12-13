@@ -3,7 +3,7 @@ import { useStore } from "@/features/store/model/store";
 
 describe("store feature store", () => {
   it("fulfills pending orders and adds products", () => {
-    const store = useStore.forTenant("northfold");
+    const store = useStore.forTenant("talo");
     const pending = store.getState().orders.find((item) => item.status === "pending")!;
     store.getState().setOrderStatus(pending.id, "fulfilled");
     expect(

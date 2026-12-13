@@ -16,8 +16,8 @@ describe("createTenantStore", () => {
   }));
 
   it("keeps the changes of a workspace away from the others", () => {
-    useCounter.forTenant("northfold").getState().add();
-    expect(useCounter.forTenant("northfold").getState().count).toBe(1);
+    useCounter.forTenant("talo").getState().add();
+    expect(useCounter.forTenant("talo").getState().count).toBe(1);
     expect(useCounter.forTenant("lumen").getState().count).toBe(0);
   });
 

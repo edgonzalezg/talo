@@ -9,8 +9,8 @@ import {
 } from "@/features/invoices/model/invoice";
 import type { Invoice } from "@/features/invoices/model/types";
 
-const invoices = invoicesByTenant.northfold;
-const calder = invoices.find(({ id }) => id === "NF-2041") as Invoice;
+const invoices = invoicesByTenant.talo;
+const calder = invoices.find(({ id }) => id === "TL-2041") as Invoice;
 
 describe("getTotal", () => {
   it("adds the lines and rounds to cents", () => {
@@ -41,7 +41,7 @@ describe("summarize", () => {
 
 describe("nextInvoiceId", () => {
   it("continues after the highest number", () => {
-    expect(nextInvoiceId("NF", invoices)).toBe("NF-2048");
+    expect(nextInvoiceId("TL", invoices)).toBe("TL-2048");
     expect(nextInvoiceId("LS", [])).toBe("LS-2001");
   });
 });

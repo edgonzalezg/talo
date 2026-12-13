@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { useAssistant } from "@/features/assistant/model/store";
 import type { AssistantMessage } from "@/features/assistant/model/types";
 
-const assistant = useAssistant.forTenant("northfold");
+const assistant = useAssistant.forTenant("talo");
 const initial = assistant.getState();
 const count = initial.threads.length;
 const question: AssistantMessage = {

@@ -3,7 +3,7 @@ import { getCourseProgress, useAcademy } from "@/features/academy/model/store";
 
 describe("academy store", () => {
   it("toggles lesson completion and updates course percentage", () => {
-    const store = useAcademy.forTenant("northfold");
+    const store = useAcademy.forTenant("talo");
     const [course] = store.getState().courses;
     const before = getCourseProgress(course);
     const pending = course.lessons.find((lesson) => !lesson.completed)!;

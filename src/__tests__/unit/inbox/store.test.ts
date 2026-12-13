@@ -3,7 +3,7 @@ import { searchThreads, useInbox } from "@/features/inbox/model/store";
 
 describe("inbox", () => {
   it("moves an answered conversation to the top", () => {
-    const store = useInbox.forTenant("northfold");
+    const store = useInbox.forTenant("talo");
     store.getState().reply("m4", {
       id: "new",
       from: "Maren Holt",
@@ -17,7 +17,7 @@ describe("inbox", () => {
   });
 
   it("searches inside the messages", () => {
-    const { threads } = useInbox.forTenant("northfold").getState();
+    const { threads } = useInbox.forTenant("talo").getState();
     expect(searchThreads(threads, "po-7718").map(({ id }) => id)).toEqual(["m1"]);
   });
 });

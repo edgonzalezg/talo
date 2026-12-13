@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { fits, getUsedBytes, useVault } from "@/features/vault/model/store";
 
-const vault = useVault.forTenant("northfold");
+const vault = useVault.forTenant("talo");
 const initial = vault.getState();
 
 beforeEach(() => vault.setState(initial, true));

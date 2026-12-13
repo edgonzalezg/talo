@@ -32,7 +32,7 @@ describe("formatRange", () => {
 describe("eventsInRange", () => {
   it("returns the events of the day in order", () => {
     const today = eventsInRange(
-      eventsByTenant.northfold,
+      eventsByTenant.talo,
       getRange("timeGridDay", sampleNow()),
     );
     expect(today.map(({ title }) => title)).toEqual([

@@ -27,7 +27,7 @@ describe("API keys", () => {
   });
 
   it("stays inside its workspace", () => {
-    const names = useApiKeys.forTenant("northfold").getState().keys.map(({ name }) => name);
+    const names = useApiKeys.forTenant("talo").getState().keys.map(({ name }) => name);
     expect(names).not.toContain("Shop");
   });
 });

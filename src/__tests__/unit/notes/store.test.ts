@@ -3,7 +3,7 @@ import { filterNotes, useNotes } from "@/features/notes/model/store";
 
 describe("notes store", () => {
   it("creates, updates and filters workspace notes", () => {
-    const store = useNotes.forTenant("northfold");
+    const store = useNotes.forTenant("talo");
     const created = store.getState().createNote("decisions");
     store.getState().updateNote(created.id, { title: "Architecture note" });
     const matches = filterNotes(store.getState().notes, "decisions", "architecture");
