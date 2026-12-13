@@ -4,7 +4,7 @@ import type { AppManifest } from "@/shared/lib/app-manifest";
 export const integrationsManifest: AppManifest = {
   id: "integrations",
   title: "Integrations",
-  description: "External tools, sync cadence and signed webhook endpoints.",
+  description: "The other tools your workspace talks to.",
   href: "/integrations",
   icon: PlugsConnectedIcon,
 };
