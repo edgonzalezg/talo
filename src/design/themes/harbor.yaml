@@ -1,0 +1,101 @@
+# Harbor: soft. Teal on slate, tinted canvas with a white rounded sheet.
+meta:
+  id: harbor
+  name: Harbor
+  description: Teal on slate, a white sheet over a tinted canvas.
+
+ramp:
+  accent:
+    50: { $value: "#f0fdf9" }
+    200: { $value: "#99f6e0" }
+    300: { $value: "#5fe9d0" }
+    400: { $value: "#2ed3b7" }
+    500: { $value: "#15b79e" }
+    600: { $value: "#0e9384" }
+    700: { $value: "#107569" }
+    800: { $value: "#125d56" }
+    900: { $value: "#134e48" }
+    950: { $value: "#0a2926" }
+  light:
+    50: { $value: "#f5f7fa" }
+    100: { $value: "#edf1f5" }
+    200: { $value: "#dfe5ec" }
+    300: { $value: "#c5cfda" }
+    600: { $value: "#4d5c6e" }
+    700: { $value: "#3a4757" }
+    800: { $value: "#222d3a" }
+    900: { $value: "#141d28" }
+  dark:
+    50: { $value: "#f2f5f9" }
+    300: { $value: "#c6d0dc" }
+    400: { $value: "#8c9aab" }
+    700: { $value: "#324051" }
+    800: { $value: "#1f2a37" }
+    900: { $value: "#131b25" }
+    950: { $value: "#0b1017" }
+
+color:
+  $type: color
+  canvas:
+    $value: { light: "{ramp.light.100}", dark: "#070b10" }
+  # Teal 600 misses 4.5:1 under white text, so the solid starts at 700.
+  accent:
+    $value: { light: "{ramp.accent.700}", dark: "{ramp.accent.700}" }
+  accent-hover:
+    $value: { light: "{ramp.accent.800}", dark: "{ramp.accent.800}" }
+  accent-mark:
+    $value: { light: "{ramp.accent.600}", dark: "{ramp.accent.500}" }
+  accent-ink:
+    $value: { light: "{ramp.accent.800}", dark: "{ramp.accent.300}" }
+  accent-soft:
+    $value: { light: "{ramp.accent.50}", dark: "{ramp.accent.950}" }
+  accent-line:
+    $value: { light: "{ramp.accent.200}", dark: "{ramp.accent.900}" }
+  on-accent:
+    $value: { light: "#ffffff", dark: "#ffffff" }
+  focus:
+    $value: { light: "{ramp.accent.600}", dark: "{ramp.accent.400}" }
+  chart-1:
+    $value: { light: "#0e9384", dark: "#15a697" }
+  chart-2:
+    $value: { light: "#d4622a", dark: "#d4622a" }
+  chart-3:
+    $value: { light: "#5b6ee0", dark: "#6f7fe8" }
+
+radius:
+  sm: { $value: "8px" }
+  md: { $value: "10px" }
+  lg: { $value: "16px" }
+  frame: { $value: "20px" }
+  avatar: { $value: "999px" }
+
+default:
+  border-width: { $value: "1px" }
+
+border-width:
+  frame: { $value: "0px" }
+
+shadow:
+  control: { $value: "0 1px 2px light-dark(rgb(20 29 40 / 0.07), transparent)" }
+  frame: { $value: "0 1px 3px light-dark(rgb(20 29 40 / 0.06), transparent), 0 12px 32px -16px light-dark(rgb(20 29 40 / 0.16), rgb(0 0 0 / 0.5))" }
+  raised: { $value: "0 10px 28px -8px light-dark(rgb(20 29 40 / 0.2), rgb(0 0 0 / 0.65))" }
+  dialog: { $value: "0 28px 60px -16px light-dark(rgb(20 29 40 / 0.3), rgb(0 0 0 / 0.75))" }
+
+spacing:
+  control: { $value: "2.375rem" }
+  row: { $value: "3.5rem" }
+  inset: { $value: "1rem" }
+
+font:
+  sans: { $value: "var(--font-figtree), ui-sans-serif, system-ui, sans-serif" }
+  display: { $value: "var(--font-figtree), ui-sans-serif, system-ui, sans-serif" }
+  mono: { $value: "var(--font-plex-mono), ui-monospace, monospace" }
+
+font-weight:
+  title: { $value: "600" }
+
+tracking:
+  title: { $value: "-0.015em" }
+
+root:
+  size: { $value: "100%" }
