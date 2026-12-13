@@ -13,11 +13,15 @@ interface SliderProps {
   step?: number;
   /** Formatted text shown beside the label, such as `65%` or `$500`. */
   valueText?: string;
+  /** Hides the visible label row while keeping the accessible name. */
+  hideHeader?: boolean;
+  /** Uses ink by default so repeated sliders stay calm; accent marks a primary control. */
+  tone?: "neutral" | "accent";
   disabled?: boolean;
   className?: string;
 }
 
-/** Range control built on Base UI with a readable label and value readout. */
+/** Range control built on Base UI with a hairline track and readable readout. */
 export function Slider({
   label,
   value,
@@ -26,6 +30,8 @@ export function Slider({
   max = 100,
   step = 1,
   valueText,
+  hideHeader,
+  tone = "neutral",
   disabled,
   className,
 }: SliderProps) {
@@ -43,9 +49,14 @@ export function Slider({
       step={step}
       disabled={disabled}
       aria-labelledby={labelId}
-      className={cn("grid gap-2 text-sm data-disabled:opacity-50", className)}
+      className={cn("grid gap-1.5 text-sm data-disabled:opacity-50", className)}
     >
-      <div className="flex items-baseline justify-between gap-4">
+      <div
+        className={cn(
+          "flex items-baseline justify-between gap-4",
+          hideHeader && "sr-only",
+        )}
+      >
         <span id={labelId} className="font-medium text-ink-muted">
           {label}
         </span>
@@ -53,13 +64,20 @@ export function Slider({
           {() => display}
         </BaseSlider.Value>
       </div>
-      <BaseSlider.Control className="flex h-6 touch-none items-center select-none">
-        <BaseSlider.Track className="relative h-1.5 w-full rounded-avatar bg-active">
-          <BaseSlider.Indicator className="rounded-avatar bg-accent-mark" />
+      <BaseSlider.Control className="group flex h-5 touch-none items-center select-none">
+        <BaseSlider.Track className="relative h-1 w-full bg-active">
+          <BaseSlider.Indicator
+            className={cn(
+              "transition-colors duration-150",
+              tone === "accent"
+                ? "bg-accent-mark"
+                : "bg-ink-muted group-hover:bg-ink",
+            )}
+          />
           <BaseSlider.Thumb
             aria-labelledby={labelId}
             aria-valuetext={display}
-            className="size-4 rounded-avatar border border-line-control bg-surface shadow-control transition-transform duration-150 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            className="size-3.5 rounded-avatar border border-line-control bg-surface shadow-control transition-transform duration-150 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           />
         </BaseSlider.Track>
       </BaseSlider.Control>
