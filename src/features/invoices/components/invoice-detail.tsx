@@ -36,6 +36,8 @@ export function InvoiceDetail({ invoice, onEdit, onBack }: InvoiceDetailProps) {
   };
 
   const downloadPdf = async () => {
+    // Keeps the PDF library out of the server bundle.
+    if (typeof window === "undefined") return;
     setPreparing(true);
     try {
       const { renderInvoicePdf } = await import("../pdf/invoice-pdf");
