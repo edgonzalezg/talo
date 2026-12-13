@@ -15,7 +15,7 @@ test("overview switches area perspectives cleanly", async ({ page }) => {
 
 test("blog opens an article and its rich text editor", async ({ page }) => {
   await page.goto("/talo/blog", { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: "Read", exact: true }).first().click();
+  await page.getByRole("button", { name: /Designing calm/ }).click();
   await expect(
     page.getByRole("button", { name: "Edit article" }),
   ).toBeVisible();
@@ -52,7 +52,7 @@ test("logistics renders routes and advances a delivery milestone", async ({
   await page.goto("/talo/logistics", { waitUntil: "networkidle" });
   await expect(page.getByText("TL-DEL-904").first()).toBeVisible();
   await page.getByRole("button", { name: "Advance stage" }).click();
-  await expect(page.getByText(/Advanced TL-DEL-904/)).toBeVisible();
+  await expect(page.getByText("TL-DEL-904: Hub clearance")).toBeVisible();
 });
 
 test("restricted workspace route renders the 403 no-permission page", async ({
