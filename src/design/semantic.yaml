@@ -1,0 +1,56 @@
+# Semantic tokens shared by every theme; each theme file supplies the ramps.
+
+color:
+  $type: color
+
+  # Surfaces, from the page background up to floating layers.
+  surface:
+    $value: { light: "#ffffff", dark: "{ramp.dark.950}" }
+  sunken:
+    $value: { light: "{ramp.light.50}", dark: "{ramp.dark.900}" }
+  raised:
+    $value: { light: "#ffffff", dark: "{ramp.dark.900}" }
+  hover:
+    $value: { light: "{ramp.light.100}", dark: "{ramp.dark.800}" }
+  active:
+    $value: { light: "{ramp.light.200}", dark: "{ramp.dark.700}" }
+  overlay:
+    $value: { light: "rgb(10 13 18 / 0.56)", dark: "rgb(0 0 0 / 0.72)" }
+
+  # Text.
+  ink:
+    $value: { light: "{ramp.light.900}", dark: "{ramp.dark.50}" }
+  ink-muted:
+    $value: { light: "{ramp.light.700}", dark: "{ramp.dark.300}" }
+  ink-subtle:
+    $value: { light: "{ramp.light.600}", dark: "{ramp.dark.400}" }
+
+  # Hairlines. `line-control` outlines inputs and needs more contrast.
+  line:
+    $value: { light: "{ramp.light.200}", dark: "{ramp.dark.800}" }
+  line-faint:
+    $value: { light: "{ramp.light.100}", dark: "{ramp.dark.800}" }
+  line-control:
+    $value: { light: "{ramp.light.300}", dark: "{ramp.dark.700}" }
+
+  # Tooltips invert the surface.
+  tooltip:
+    $value: { light: "{ramp.light.800}", dark: "{ramp.dark.50}" }
+  on-tooltip:
+    $value: { light: "#ffffff", dark: "{ramp.dark.950}" }
+
+  # Status. Always paired with a text label, never used as the only signal.
+  danger:
+    $value: { light: "#d92d20", dark: "#d92d20" }
+  danger-ink:
+    $value: { light: "#b42318", dark: "#fda29b" }
+  danger-soft:
+    $value: { light: "#fef3f2", dark: "#55160c" }
+  warning:
+    $value: { light: "#dc6803", dark: "#f79009" }
+  warning-ink:
+    $value: { light: "#b54708", dark: "#fdb022" }
+  success:
+    $value: { light: "#079455", dark: "#17b26a" }
+  success-ink:
+    $value: { light: "#067647", dark: "#47cd89" }
