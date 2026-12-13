@@ -6,7 +6,15 @@ import { defaultTheme } from "@/shared/theme/generated/registry";
 
 // Pages render their own title, because it depends on the open workspace.
 export const metadata: Metadata = {
+  metadataBase: new URL("https://talo.edggdev.cloud"),
   description: "Planning, money and files for small teams.",
+  openGraph: {
+    type: "website",
+    siteName: "Talo",
+    title: "Talo, open source SaaS dashboard",
+    description: "Planning, money and files for small teams.",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 /** Root document: fonts and stored preferences. */
