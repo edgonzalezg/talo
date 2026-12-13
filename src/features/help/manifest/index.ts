@@ -4,7 +4,7 @@ import type { AppManifest } from "@/shared/lib/app-manifest";
 export const helpManifest: AppManifest = {
   id: "help",
   title: "Help center",
-  description: "Verified answers for common questions and workspace support tickets.",
+  description: "Answers to common questions, and a place to ask for help.",
   href: "/help",
   icon: LifebuoyIcon,
 };
