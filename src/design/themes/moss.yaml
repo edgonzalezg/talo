@@ -1,0 +1,100 @@
+# Moss: editorial. Warm paper neutrals, serif headings, tight corners.
+meta:
+  id: moss
+  name: Moss
+  description: Warm paper, serif headings, tight corners.
+
+ramp:
+  accent:
+    50: { $value: "#f5fbee" }
+    100: { $value: "#e6f4d7" }
+    200: { $value: "#ceeab0" }
+    300: { $value: "#acdc79" }
+    400: { $value: "#86cb3c" }
+    500: { $value: "#669f2a" }
+    600: { $value: "#4f7a21" }
+    700: { $value: "#3f621a" }
+    800: { $value: "#335015" }
+    950: { $value: "#1a280b" }
+  light:
+    50: { $value: "#f8f7f2" }
+    100: { $value: "#f1efe8" }
+    200: { $value: "#e4e1d7" }
+    300: { $value: "#cfcbbd" }
+    600: { $value: "#5f5b4e" }
+    700: { $value: "#48453a" }
+    800: { $value: "#2d2b24" }
+    900: { $value: "#1f1e18" }
+  dark:
+    50: { $value: "#f5f4ee" }
+    300: { $value: "#d0cdc1" }
+    400: { $value: "#9c988a" }
+    700: { $value: "#403e35" }
+    800: { $value: "#2a2923" }
+    900: { $value: "#1b1a16" }
+    950: { $value: "#12120f" }
+
+color:
+  $type: color
+  canvas:
+    $value: { light: "{ramp.light.100}", dark: "#0b0b09" }
+  accent:
+    $value: { light: "{ramp.accent.600}", dark: "{ramp.accent.600}" }
+  accent-hover:
+    $value: { light: "{ramp.accent.700}", dark: "{ramp.accent.700}" }
+  accent-mark:
+    $value: { light: "{ramp.accent.500}", dark: "{ramp.accent.500}" }
+  accent-ink:
+    $value: { light: "{ramp.accent.700}", dark: "{ramp.accent.300}" }
+  accent-soft:
+    $value: { light: "{ramp.accent.50}", dark: "{ramp.accent.950}" }
+  accent-line:
+    $value: { light: "{ramp.accent.200}", dark: "{ramp.accent.800}" }
+  on-accent:
+    $value: { light: "#ffffff", dark: "#ffffff" }
+  focus:
+    $value: { light: "{ramp.accent.600}", dark: "{ramp.accent.400}" }
+  chart-1:
+    $value: { light: "#4f7a21", dark: "#669f2a" }
+  chart-2:
+    $value: { light: "#3a76c4", dark: "#4f86d6" }
+  chart-3:
+    $value: { light: "#b0479a", dark: "#c05aa8" }
+
+radius:
+  sm: { $value: "2px" }
+  md: { $value: "4px" }
+  lg: { $value: "6px" }
+  frame: { $value: "4px" }
+  avatar: { $value: "4px" }
+
+default:
+  border-width: { $value: "1px" }
+
+border-width:
+  frame: { $value: "1px" }
+
+shadow:
+  control: { $value: "0 0 0 transparent" }
+  frame: { $value: "0 1px 0 light-dark(rgb(31 30 24 / 0.06), transparent)" }
+  raised: { $value: "0 6px 16px -4px light-dark(rgb(31 30 24 / 0.16), rgb(0 0 0 / 0.6))" }
+  dialog: { $value: "0 20px 40px -12px light-dark(rgb(31 30 24 / 0.26), rgb(0 0 0 / 0.7))" }
+
+spacing:
+  control: { $value: "2.25rem" }
+  row: { $value: "3.5rem" }
+  inset: { $value: "1rem" }
+
+font:
+  sans: { $value: "var(--font-hanken), ui-sans-serif, system-ui, sans-serif" }
+  display: { $value: "var(--font-newsreader), ui-serif, Georgia, serif" }
+  mono: { $value: "var(--font-plex-mono), ui-monospace, monospace" }
+
+font-weight:
+  title: { $value: "500" }
+
+tracking:
+  title: { $value: "-0.01em" }
+
+root:
+  size: { $value: "100%" }
