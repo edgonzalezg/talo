@@ -6,14 +6,13 @@ import { useController, useForm } from "react-hook-form";
 import { z } from "zod";
 import { sampleNow } from "@/shared/lib/clock";
 import { currentPerson } from "@/shared/lib/people";
-import { Breadcrumbs } from "@/shared/ui/breadcrumbs";
 import { Button } from "@/shared/ui/button";
 import { Field, Input, Textarea } from "@/shared/ui/field";
 import { FormSelect } from "@/shared/ui/form-fields";
 import { RichEditor } from "@/shared/ui/rich-editor";
 import { SheetSection } from "@/shared/ui/sheet";
 import { estimateReadMinutes } from "../model/store";
-import type { BlogPost, PostStatus } from "../model/types";
+import { type BlogPost, postStates } from "../model/types";
 
 const postSchema = z.object({
   title: z.string().trim().min(4, "Write a clear article title"),
@@ -24,12 +23,6 @@ const postSchema = z.object({
 });
 
 type PostFormValues = z.infer<typeof postSchema>;
-
-const statusOptions: readonly { value: PostStatus; label: string }[] = [
-  { value: "draft", label: "Draft" },
-  { value: "published", label: "Published" },
-  { value: "archived", label: "Archived" },
-];
 
 interface PostEditorProps {
   post: BlogPost | null;
@@ -78,12 +71,6 @@ export function PostEditor({ post, onCancel, onSave }: PostEditorProps) {
 
   return (
     <SheetSection className="space-y-5">
-      <Breadcrumbs
-        items={[
-          { label: "Blog", onClick: onCancel },
-          { label: post ? `Edit "${post.title}"` : "New article" },
-        ]}
-      />
       <form onSubmit={submit} className="space-y-4">
         <div className="grid gap-4 md:grid-cols-[1fr_11rem_11rem]">
           <Field label="Title" required error={errors.title?.message}>
@@ -97,7 +84,7 @@ export function PostEditor({ post, onCancel, onSave }: PostEditorProps) {
             name="status"
             label="Status"
             required
-            options={statusOptions}
+            options={postStates}
           />
         </div>
         <Field label="Summary" required error={errors.excerpt?.message}>
