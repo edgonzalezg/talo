@@ -2,7 +2,7 @@ import type { TenantId } from "@/shared/tenancy/tenants";
 import type { Customer } from "./types";
 
 export const customersByTenant: Record<TenantId, Customer[]> = {
-  northfold: [
+  talo: [
     {
       id: "osprey", name: "Osprey Dental Group", industry: "Healthcare", stage: "customer", city: "manchester", owner: "rafael", revenue: 28800, since: "2024-03-11",
       contacts: [

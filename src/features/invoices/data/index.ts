@@ -1,9 +1,9 @@
 import type { TenantId } from "@/shared/tenancy/tenants";
 import type { Invoice } from "../model/types";
 
-const northfold: Invoice[] = [
+const talo: Invoice[] = [
   {
-    id: "NF-2047",
+    id: "TL-2047",
     customer: "Osprey Dental Group",
     email: "accounts@osprey.example",
     issued: "2026-12-14",
@@ -13,7 +13,7 @@ const northfold: Invoice[] = [
     notes: "",
   },
   {
-    id: "NF-2046",
+    id: "TL-2046",
     customer: "Harbour & Pine",
     email: "finance@harbourpine.example",
     issued: "2026-12-10",
@@ -26,7 +26,7 @@ const northfold: Invoice[] = [
     notes: "Renewal call on December 14.",
   },
   {
-    id: "NF-2045",
+    id: "TL-2045",
     customer: "Lumen Studio",
     email: "billing@lumen.example",
     issued: "2026-12-07",
@@ -36,7 +36,7 @@ const northfold: Invoice[] = [
     notes: "",
   },
   {
-    id: "NF-2044",
+    id: "TL-2044",
     customer: "Brightwater Schools",
     email: "office@brightwater.example",
     issued: "2026-12-02",
@@ -49,7 +49,7 @@ const northfold: Invoice[] = [
     notes: "Purchase order BW-118.",
   },
   {
-    id: "NF-2043",
+    id: "TL-2043",
     customer: "Fenwick Labs",
     email: "ap@fenwick.example",
     issued: "2026-11-24",
@@ -59,7 +59,7 @@ const northfold: Invoice[] = [
     notes: "",
   },
   {
-    id: "NF-2042",
+    id: "TL-2042",
     customer: "Marlow & Finch",
     email: "hello@marlowfinch.example",
     issued: "2026-11-11",
@@ -69,7 +69,7 @@ const northfold: Invoice[] = [
     notes: "",
   },
   {
-    id: "NF-2041",
+    id: "TL-2041",
     customer: "Calder Freight",
     email: "payables@calder.example",
     issued: "2026-11-02",
@@ -83,7 +83,7 @@ const northfold: Invoice[] = [
     notes: "Please use the invoice number as the payment reference.",
   },
   {
-    id: "NF-2040",
+    id: "TL-2040",
     customer: "Tidewater Print",
     email: "accounts@tidewater.example",
     issued: "2026-10-28",
@@ -157,7 +157,7 @@ const lumen: Invoice[] = [
 ];
 
 export const invoicesByTenant: Record<TenantId, Invoice[]> = {
-  northfold,
+  talo,
   "harbour-pine": harbourPine,
   lumen,
 };

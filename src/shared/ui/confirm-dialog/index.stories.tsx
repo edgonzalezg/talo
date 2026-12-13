@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { Button } from "../button";
 import { ConfirmDialog } from "./index";
 
@@ -25,7 +25,7 @@ export const ConfirmAction: Story = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Revoke key" }));
     const dialog = await within(document.body).findByRole("alertdialog");
-    await expect(dialog).toBeVisible();
+    await waitFor(() => expect(dialog).toBeVisible());
     await userEvent.click(
       within(dialog).getByRole("button", { name: "Revoke key" }),
     );

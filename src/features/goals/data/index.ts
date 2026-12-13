@@ -10,7 +10,7 @@ export const goalStages = [
 
 /** Sample objectives separated by workspace. */
 export const initialGoals: Record<TenantId, readonly Goal[]> = {
-  northfold: [
+  talo: [
     {
       id: "g-1",
       title: "Ship winter platform release",

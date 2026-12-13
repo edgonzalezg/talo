@@ -11,7 +11,7 @@ interface BoardSeed {
 }
 
 export const boards: Record<TenantId, BoardSeed> = {
-  northfold: {
+  talo: {
     title: "Winter release",
     prefix: "WR",
     cards: [

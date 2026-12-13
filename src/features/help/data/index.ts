@@ -47,7 +47,7 @@ export const faqArticles: readonly FaqArticle[] = [
 
 /** Seed support tickets separated by workspace. */
 export const initialTickets: Record<TenantId, readonly SupportTicket[]> = {
-  northfold: [
+  talo: [
     { id: "tk-1", number: "SUP-412", subject: "Clarify seat proration on yearly upgrade", topic: "Billing & invoices", requester: "nadia", priority: "normal", status: "open", createdAt: "2026-12-14", summary: "Need confirmation on whether mid-month seats prorate daily before upgrading to Company." },
     { id: "tk-2", number: "SUP-411", subject: "Webhook signature mismatch on staging relay", topic: "Webhooks & sync", requester: "teodor", priority: "high", status: "waiting", createdAt: "2026-12-13", summary: "Staging endpoint rotated its secret key and needs header timestamp format confirmed." },
     { id: "tk-3", number: "SUP-409", subject: "Add auditor role without billing write access", topic: "Roles & security", requester: "maren", priority: "normal", status: "resolved", createdAt: "2026-12-11", summary: "Confirmed custom role setup with read-only money permissions." },

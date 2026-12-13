@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { Accordion } from "./index";
 
 const meta = {
@@ -37,8 +37,10 @@ export const Default: Story = {
       name: /Who can edit workspace roles/i,
     });
     await userEvent.click(secondTrigger);
-    await expect(
-      canvas.getByText(/Only workspace owners and admins/i),
-    ).toBeVisible();
+    await waitFor(() =>
+      expect(
+        canvas.getByText(/Only workspace owners and admins/i),
+      ).toBeVisible(),
+    );
   },
 };

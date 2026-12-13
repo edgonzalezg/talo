@@ -33,7 +33,7 @@ function sumRevenue(endOffset: number, days: number) {
 
 /** Size of each workspace against the sample figures, and how well it keeps customers. */
 const profiles: Record<TenantId, { size: number; retention: number }> = {
-  northfold: { size: 1, retention: 0 },
+  talo: { size: 1, retention: 0 },
   "harbour-pine": { size: 2.4, retention: -0.06 },
   lumen: { size: 0.17, retention: 0.03 },
 };

@@ -55,9 +55,9 @@ export function getRevenueByWeek({ revenue }: Brief) {
 }
 
 export const briefs: Record<TenantId, Brief> = {
-  northfold: {
+  talo: {
     attention: [
-      { id: "n1", title: "Invoice NF-2041 is 12 days late", detail: "Calder Freight owes $8,640.00", href: "/invoices", action: "Review invoice" },
+      { id: "n1", title: "Invoice TL-2041 is 12 days late", detail: "Calder Freight owes $8,640.00", href: "/invoices", action: "Review invoice" },
       { id: "n2", title: "Storage is at 91%", detail: "About three weeks left at the current pace", href: "/billing", action: "See usage" },
       { id: "n3", title: "Two cards wait for your review", detail: "Both block the winter release", href: "/board", action: "Open board" },
     ],
@@ -89,7 +89,7 @@ export const briefs: Record<TenantId, Brief> = {
     ],
     revenue: [160200, 168400, 171100, 180300, 176000, 184200, 190400, 188100, 198300, 203500, 209100, 212800],
     agenda: [
-      { id: "a1", time: "13:30", title: "Northfold renewal call", detail: "Greta" },
+      { id: "a1", time: "13:30", title: "Talo renewal call", detail: "Greta" },
     ],
   },
   lumen: {

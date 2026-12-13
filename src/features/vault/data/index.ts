@@ -9,7 +9,7 @@ interface VaultSeed {
 }
 
 export const vaults: Record<TenantId, VaultSeed> = {
-  northfold: {
+  talo: {
     archivedBytes: 88.44e9,
     files: [
       { id: "f1", name: "harbour-pine-renewal.pdf", folder: "contracts", size: 412_000, modified: "2026-12-12T16:20:00", owner: "rafael" },

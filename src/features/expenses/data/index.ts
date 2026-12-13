@@ -3,7 +3,7 @@ import type { Expense } from "../model/types";
 
 /** Sample expenses of each workspace. */
 export const expenseSamples: Record<TenantId, readonly Expense[]> = {
-  northfold: [
+  talo: [
     { id: "e1", what: "Train to Edinburgh", person: "rafael", category: "travel", amount: 164.5, date: "2026-12-11", state: "waiting" },
     { id: "e2", what: "Lunch with Fenwick Labs", person: "rafael", category: "meals", amount: 88.2, date: "2026-12-11", state: "waiting" },
     { id: "e3", what: "Font license", person: "paloma", category: "software", amount: 240, date: "2026-12-09", state: "waiting" },

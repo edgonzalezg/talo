@@ -6,7 +6,7 @@ export interface InvoiceItem {
 }
 
 export interface Invoice {
-  /** Public number, such as `NF-2041`. */
+  /** Public number, such as `TL-2041`. */
   id: string;
   customer: string;
   email: string;

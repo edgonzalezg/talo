@@ -11,7 +11,7 @@ export type MapMode = (typeof mapModes)[number]["value"];
 
 /** City each workspace works from. */
 export const homeByTenant: Record<TenantId, CityId> = {
-  northfold: "london",
+  talo: "london",
   "harbour-pine": "bristol",
   lumen: "copenhagen",
 };

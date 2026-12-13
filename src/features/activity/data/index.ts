@@ -16,7 +16,7 @@ export interface Activity {
   /** Id of the person who did it. */
   person: string;
   kind: KindId;
-  /** Reads after the name, such as `sent invoice NF-2046`. */
+  /** Reads after the name, such as `sent invoice TL-2046`. */
   action: string;
   /** Local ISO date and time. */
   at: string;
@@ -24,16 +24,16 @@ export interface Activity {
 
 /** Sample history of each workspace, newest first. */
 export const activities: Record<TenantId, readonly Activity[]> = {
-  northfold: [
+  talo: [
     { id: "a1", person: "idris", kind: "work", action: "moved New empty states to In review", at: "2026-12-14T08:40:00" },
-    { id: "a2", person: "nadia", kind: "money", action: "sent invoice NF-2046 to Harbour & Pine", at: "2026-12-14T08:12:00" },
+    { id: "a2", person: "nadia", kind: "money", action: "sent invoice TL-2046 to Harbour & Pine", at: "2026-12-14T08:12:00" },
     { id: "a3", person: "maren", kind: "security", action: "signed in from an iPhone in London", at: "2026-12-14T07:52:00" },
     { id: "a4", person: "paloma", kind: "files", action: "uploaded Brand guide 2027.pdf", at: "2026-12-11T17:26:00" },
     { id: "a5", person: "rafael", kind: "money", action: "sent an expense of $164.50", at: "2026-12-11T16:48:00" },
     { id: "a6", person: "maren", kind: "people", action: "made Nadia Karim an admin", at: "2026-12-11T11:05:00" },
     { id: "a7", person: "owen", kind: "files", action: "deleted Old price list.xlsx", at: "2026-12-10T15:31:00" },
     { id: "a8", person: "teodor", kind: "security", action: "turned on the second step", at: "2026-12-10T09:17:00" },
-    { id: "a9", person: "nadia", kind: "money", action: "marked NF-2039 as paid", at: "2026-12-10T08:54:00" },
+    { id: "a9", person: "nadia", kind: "money", action: "marked TL-2039 as paid", at: "2026-12-10T08:54:00" },
   ],
   "harbour-pine": [
     { id: "a1", person: "emeka", kind: "work", action: "confirmed the delivery from Gdansk", at: "2026-12-14T07:31:00" },

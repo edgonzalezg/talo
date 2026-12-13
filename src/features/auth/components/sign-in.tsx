@@ -51,7 +51,7 @@ export function SignIn({ expired = false }: SignInProps) {
       <form
         noValidate
         onSubmit={handleSubmit(() =>
-          router.push(expired ? "/northfold" : "/verify"),
+          router.push(expired ? "/talo" : "/verify"),
         )}
         className="grid gap-5"
       >

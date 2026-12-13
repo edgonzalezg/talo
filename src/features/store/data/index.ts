@@ -2,7 +2,7 @@ import type { TenantId } from "@/shared/tenancy/tenants";
 import type { StoreBuyer, StoreOrder, StoreProduct } from "../model/types";
 
 export const initialBuyers: Record<TenantId, readonly StoreBuyer[]> = {
-  northfold: [
+  talo: [
     { id: "b-1", name: "Ingrid Solberg", company: "Fjordline Logistics", email: "ingrid@fjordline.example", city: "Bergen", orders: 6, spent: 4820 },
     { id: "b-2", name: "Tomasz Nowak", company: "Baltic Coldchain", email: "tomasz@baltic.example", city: "Gdansk", orders: 4, spent: 3190 },
     { id: "b-3", name: "Claire Beaumont", company: "Atelier Rhone", email: "claire@rhone.example", city: "Lyon", orders: 3, spent: 2140 },
@@ -18,12 +18,12 @@ export const initialBuyers: Record<TenantId, readonly StoreBuyer[]> = {
 };
 
 export const initialProducts: Record<TenantId, readonly StoreProduct[]> = {
-  northfold: [
-    { id: "pr-1", sku: "NF-KIT-01", name: "Hardware Security Key Pack", category: "Security", price: 140, stock: 48, status: "active" },
-    { id: "pr-2", sku: "NF-OPS-04", name: "Workspace Onboarding Guide (Print)", category: "Print", price: 45, stock: 9, status: "low-stock" },
-    { id: "pr-3", sku: "NF-PRO-09", name: "Dedicated Audit Archive Seat", category: "Add-ons", price: 290, stock: 120, status: "active" },
-    { id: "pr-4", sku: "NF-API-12", name: "High-Throughput Webhook Relay", category: "Add-ons", price: 420, stock: 64, status: "active" },
-    { id: "pr-5", sku: "NF-LAB-02", name: "Custom Domain SSL Bundle", category: "Security", price: 180, stock: 0, status: "draft" },
+  talo: [
+    { id: "pr-1", sku: "TL-KIT-01", name: "Hardware Security Key Pack", category: "Security", price: 140, stock: 48, status: "active" },
+    { id: "pr-2", sku: "TL-OPS-04", name: "Workspace Onboarding Guide (Print)", category: "Print", price: 45, stock: 9, status: "low-stock" },
+    { id: "pr-3", sku: "TL-PRO-09", name: "Dedicated Audit Archive Seat", category: "Add-ons", price: 290, stock: 120, status: "active" },
+    { id: "pr-4", sku: "TL-API-12", name: "High-Throughput Webhook Relay", category: "Add-ons", price: 420, stock: 64, status: "active" },
+    { id: "pr-5", sku: "TL-LAB-02", name: "Custom Domain SSL Bundle", category: "Security", price: 180, stock: 0, status: "draft" },
   ],
   "harbour-pine": [
     { id: "hp-pr1", sku: "HP-CHR-01", name: "Bergen Dining Chair (Oak)", category: "Seating", price: 480, stock: 26, status: "active" },
@@ -37,7 +37,7 @@ export const initialProducts: Record<TenantId, readonly StoreProduct[]> = {
 };
 
 export const initialOrders: Record<TenantId, readonly StoreOrder[]> = {
-  northfold: [
+  talo: [
     { id: "ord-1", number: "ORD-8841", customerId: "b-1", items: 3, total: 850, date: "2026-12-14", status: "pending" },
     { id: "ord-2", number: "ORD-8840", customerId: "b-2", items: 2, total: 580, date: "2026-12-13", status: "fulfilled" },
     { id: "ord-3", number: "ORD-8839", customerId: "b-3", items: 1, total: 420, date: "2026-12-12", status: "fulfilled" },

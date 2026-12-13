@@ -66,7 +66,7 @@ export function ProductDrawer({ open, onOpenChange, onSave }: ProductDrawerProps
       <form onSubmit={submit} className="flex flex-1 flex-col gap-4 p-6">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="SKU" required error={errors.sku?.message}>
-            <Input {...register("sku")} placeholder="NF-KEY-08" />
+            <Input {...register("sku")} placeholder="TL-KEY-08" />
           </Field>
           <Field label="Category" required error={errors.category?.message}>
             <Input {...register("category")} placeholder="Security" />

@@ -3,11 +3,11 @@ import type { MailThread } from "../model/types";
 
 /** Sample conversations of each workspace, newest first. */
 export const mailThreads: Record<TenantId, readonly MailThread[]> = {
-  northfold: [
+  talo: [
     {
-      id: "m1", subject: "Invoice NF-2041", contact: "Joost de Wit", company: "Calder Freight", unread: true, archived: false,
+      id: "m1", subject: "Invoice TL-2041", contact: "Joost de Wit", company: "Calder Freight", unread: true, archived: false,
       messages: [
-        { id: "m1a", from: "Nadia Karim", at: "2026-12-09T11:30:00", sent: true, body: "Hello Joost,\n\nNF-2041 was due on December 2. Could you tell me when we can expect it?" },
+        { id: "m1a", from: "Nadia Karim", at: "2026-12-09T11:30:00", sent: true, body: "Hello Joost,\n\nTL-2041 was due on December 2. Could you tell me when we can expect it?" },
         { id: "m1b", from: "Joost de Wit", at: "2026-12-14T09:41:00", body: "Hello Nadia,\n\nSorry for the silence. The invoice has no purchase order number, so our system holds it back. The number is PO-7718.\n\nIf you send it again with the number, we pay it this week." },
       ],
     },

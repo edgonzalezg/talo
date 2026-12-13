@@ -24,7 +24,7 @@ export function AuthCard({
       aria-labelledby="auth-title"
       className={cn("panel w-full max-w-sm animate-page", className)}
     >
-      <title>{`${title} · Northfold`}</title>
+      <title>{`${title} · Talo`}</title>
       <div className="p-7">
         <h1 id="auth-title" className="text-xl">
           {title}

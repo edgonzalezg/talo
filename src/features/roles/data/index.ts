@@ -71,7 +71,7 @@ const baseRoles: readonly RoleDefinition[] = [
 
 /** Initial role matrices per workspace. */
 export const initialRoles: Record<TenantId, readonly RoleDefinition[]> = {
-  northfold: baseRoles,
+  talo: baseRoles,
   "harbour-pine": baseRoles.map((role) =>
     role.id === "role-member" ? { ...role, members: 2 } : role,
   ),

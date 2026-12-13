@@ -12,20 +12,20 @@ export interface Person {
 export const currentPerson: Person = {
   id: "maren",
   name: "Maren Holt",
-  email: "maren@northfold.example",
+  email: "maren@talo.example",
   title: "Head of Operations",
 };
 
 const peopleByTenant: Record<TenantId, readonly Person[]> = {
-  northfold: [
+  talo: [
     currentPerson,
-    { id: "idris", name: "Idris Okafor", email: "idris@northfold.example", title: "Engineering Lead" },
-    { id: "paloma", name: "Paloma Reyes", email: "paloma@northfold.example", title: "Product Designer" },
-    { id: "teodor", name: "Teodor Lindqvist", email: "teodor@northfold.example", title: "Backend Engineer" },
-    { id: "aiko", name: "Aiko Tanabe", email: "aiko@northfold.example", title: "Data Analyst" },
-    { id: "rafael", name: "Rafael Duarte", email: "rafael@northfold.example", title: "Account Manager" },
-    { id: "nadia", name: "Nadia Karim", email: "nadia@northfold.example", title: "Finance Lead" },
-    { id: "owen", name: "Owen Fairley", email: "owen@northfold.example", title: "Support Engineer" },
+    { id: "idris", name: "Idris Okafor", email: "idris@talo.example", title: "Engineering Lead" },
+    { id: "paloma", name: "Paloma Reyes", email: "paloma@talo.example", title: "Product Designer" },
+    { id: "teodor", name: "Teodor Lindqvist", email: "teodor@talo.example", title: "Backend Engineer" },
+    { id: "aiko", name: "Aiko Tanabe", email: "aiko@talo.example", title: "Data Analyst" },
+    { id: "rafael", name: "Rafael Duarte", email: "rafael@talo.example", title: "Account Manager" },
+    { id: "nadia", name: "Nadia Karim", email: "nadia@talo.example", title: "Finance Lead" },
+    { id: "owen", name: "Owen Fairley", email: "owen@talo.example", title: "Support Engineer" },
   ],
   "harbour-pine": [
     currentPerson,

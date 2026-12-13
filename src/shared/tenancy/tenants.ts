@@ -5,7 +5,7 @@ export type WorkspaceRole = "owner" | "admin" | "member" | "guest";
 
 /** Company that uses the product; everything in the app belongs to one. */
 export interface Tenant {
-  /** First segment of every address, such as `/northfold/board`. */
+  /** First segment of every address, such as `/talo/board`. */
   id: string;
   name: string;
   plan: PlanId;
@@ -20,13 +20,13 @@ export interface Tenant {
 
 export const tenants = [
   {
-    id: "northfold",
-    name: "Northfold",
+    id: "talo",
+    name: "Talo",
     plan: "team",
     theme: "synergy",
     role: "owner",
-    billingEmail: "billing@northfold.example",
-    invoicePrefix: "NF",
+    billingEmail: "billing@talo.example",
+    invoicePrefix: "TL",
   },
   {
     id: "harbour-pine",

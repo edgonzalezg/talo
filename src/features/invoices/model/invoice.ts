@@ -37,7 +37,7 @@ export function summarize(invoices: readonly Invoice[], now = sampleNow()) {
   );
 }
 
-/** Returns the next free number, such as `NF-2048`. */
+/** Returns the next free number, such as `TL-2048`. */
 export function nextInvoiceId(prefix: string, invoices: readonly Invoice[]) {
   const numbers = invoices.map(({ id }) => Number(id.split("-")[1]));
   return `${prefix}-${Math.max(2000, ...numbers) + 1}`;

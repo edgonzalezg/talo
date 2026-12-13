@@ -58,8 +58,8 @@ export function WelcomeSteps() {
 
   // The sample has fixed workspaces, so the new one opens as the first of them.
   const finish = () => {
-    setTheme("northfold", theme);
-    router.push("/northfold");
+    setTheme("talo", theme);
+    router.push("/talo");
   };
 
   return (
@@ -96,7 +96,7 @@ export function WelcomeSteps() {
               </Field>
               <Field
                 label="Address"
-                hint="Your team opens northfold.example/ followed by this."
+                hint="Your team opens talo.example/ followed by this."
                 error={errors.address?.message}
               >
                 <Input autoComplete="off" spellCheck={false} {...register("address")} />

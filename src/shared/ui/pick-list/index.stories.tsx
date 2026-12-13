@@ -4,7 +4,7 @@ import { expect, userEvent, within } from "storybook/test";
 import { PickList } from "./index";
 
 const items = [
-  { id: "a", name: "Northfold" },
+  { id: "a", name: "Talo" },
   { id: "b", name: "Harbour & Pine" },
 ] as const;
 

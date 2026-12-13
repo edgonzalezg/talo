@@ -60,7 +60,7 @@ interface Account {
 }
 
 export const accounts: Record<TenantId, Account> = {
-  northfold: {
+  talo: {
     card: "Visa ending in 4242, which expires in 08/28",
     seats: 8,
     storage: 91,

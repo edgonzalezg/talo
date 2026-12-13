@@ -1,7 +1,7 @@
 import type { TenantId } from "@/shared/tenancy/tenants";
 import type { BlogPost } from "../model/types";
 
-const northfoldPosts: readonly BlogPost[] = [
+const taloPosts: readonly BlogPost[] = [
   {
     id: "post-1",
     slug: "one-sheet-interfaces",
@@ -78,7 +78,7 @@ const northfoldPosts: readonly BlogPost[] = [
 
 /** Sample blog posts per workspace. */
 export const initialPosts: Record<TenantId, readonly BlogPost[]> = {
-  northfold: northfoldPosts,
+  talo: taloPosts,
   "harbour-pine": [
     {
       id: "hp-p1",

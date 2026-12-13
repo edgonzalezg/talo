@@ -2,14 +2,14 @@ import type { TenantId } from "@/shared/tenancy/tenants";
 import type { CompanyProfile, PersonProfile } from "../model/types";
 
 export const initialPersonProfiles: Record<TenantId, readonly PersonProfile[]> = {
-  northfold: [
+  talo: [
     {
       personId: "maren",
       headline: "Head of Operations · Platform reliability and customer delivery",
       location: "Copenhagen, Denmark",
       timezone: "CET (UTC+1)",
-      bio: "Leads operations, quarterly planning and customer onboarding across Northfold workspaces. Writes about calm operational tooling and transparent pricing.",
-      website: "https://northfold.example/maren",
+      bio: "Leads operations, quarterly planning and customer onboarding across Talo workspaces. Writes about calm operational tooling and transparent pricing.",
+      website: "https://talo.example/maren",
       availability: "available",
       highlights: [
         { label: "Active accounts", value: "38" },
@@ -27,8 +27,8 @@ export const initialPersonProfiles: Record<TenantId, readonly PersonProfile[]> =
       headline: "Product Designer · Design systems and spatial interfaces",
       location: "Lisbon, Portugal",
       timezone: "WET (UTC+0)",
-      bio: "Maintains the Northfold token compiler, typography scale and multi-theme visual rules.",
-      website: "https://northfold.example/paloma",
+      bio: "Maintains the Talo token compiler, typography scale and multi-theme visual rules.",
+      website: "https://talo.example/paloma",
       availability: "available",
       highlights: [
         { label: "Themes shipped", value: "4" },
@@ -82,12 +82,12 @@ export const initialPersonProfiles: Record<TenantId, readonly PersonProfile[]> =
 };
 
 export const initialCompanyProfiles: Record<TenantId, CompanyProfile> = {
-  northfold: {
+  talo: {
     tagline: "Calm operational software for distributed teams.",
     location: "Copenhagen, Denmark",
     founded: "2021",
-    website: "https://northfold.example",
-    about: "Northfold builds multi-tenant workspace tools covering planning, finance, customer directories and logistics without clutter.",
+    website: "https://talo.example",
+    about: "Talo builds multi-tenant workspace tools covering planning, finance, customer directories and logistics without clutter.",
     verified: true,
     stats: [
       { label: "Paying teams", value: "1,284" },

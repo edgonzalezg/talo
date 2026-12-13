@@ -6,7 +6,7 @@ import type { Member, Role, TeamName } from "./types";
 type Membership = Pick<Member, "id" | "role" | "team" | "lastActive">;
 
 const memberships: Record<TenantId, readonly Membership[]> = {
-  northfold: [
+  talo: [
     { id: "maren", role: "owner", team: "Operations", lastActive: "2026-12-14T10:12:00" },
     { id: "idris", role: "admin", team: "Product", lastActive: "2026-12-14T09:58:00" },
     { id: "paloma", role: "member", team: "Product", lastActive: "2026-12-14T09:41:00" },

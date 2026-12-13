@@ -9,7 +9,7 @@ const baseIntegrations: readonly IntegrationItem[] = [
     description: "Route invoice reminders, approvals and daily briefs into channels.",
     connected: true,
     lastSync: "2 minutes ago",
-    endpoint: "https://hooks.slack.example/services/northfold",
+    endpoint: "https://hooks.slack.example/services/talo",
     eventsPerDay: 342,
   },
   {
@@ -19,7 +19,7 @@ const baseIntegrations: readonly IntegrationItem[] = [
     description: "Reconcile subscriptions, failed charges and payouts automatically.",
     connected: true,
     lastSync: "6 minutes ago",
-    endpoint: "https://api.stripe.example/v2/webhooks/northfold",
+    endpoint: "https://api.stripe.example/v2/webhooks/talo",
     eventsPerDay: 184,
   },
   {
@@ -29,7 +29,7 @@ const baseIntegrations: readonly IntegrationItem[] = [
     description: "Link pull requests and release tags directly to board cards.",
     connected: true,
     lastSync: "14 minutes ago",
-    endpoint: "https://api.github.example/hooks/northfold",
+    endpoint: "https://api.github.example/hooks/talo",
     eventsPerDay: 96,
   },
   {
@@ -39,7 +39,7 @@ const baseIntegrations: readonly IntegrationItem[] = [
     description: "Export approved expenses and paid invoices to your ledger.",
     connected: false,
     lastSync: "Never",
-    endpoint: "https://api.xero.example/sync/northfold",
+    endpoint: "https://api.xero.example/sync/talo",
     eventsPerDay: 0,
   },
   {
@@ -49,7 +49,7 @@ const baseIntegrations: readonly IntegrationItem[] = [
     description: "Mirror file vault uploads to an encrypted bucket with lifecycle rules.",
     connected: true,
     lastSync: "31 minutes ago",
-    endpoint: "https://storage.example/northfold-vault",
+    endpoint: "https://storage.example/talo-vault",
     eventsPerDay: 58,
   },
   {
@@ -59,14 +59,14 @@ const baseIntegrations: readonly IntegrationItem[] = [
     description: "Keep support escalations synced with engineering cycles.",
     connected: false,
     lastSync: "Never",
-    endpoint: "https://api.linear.example/webhooks/northfold",
+    endpoint: "https://api.linear.example/webhooks/talo",
     eventsPerDay: 0,
   },
 ];
 
 /** Initial integration states per workspace. */
 export const initialIntegrations: Record<TenantId, readonly IntegrationItem[]> = {
-  northfold: baseIntegrations,
+  talo: baseIntegrations,
   "harbour-pine": baseIntegrations.map((item) =>
     item.id === "int-xero"
       ? { ...item, connected: true, lastSync: "9 minutes ago", eventsPerDay: 112 }

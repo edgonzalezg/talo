@@ -3,7 +3,7 @@ import type { NoteDoc } from "../model/types";
 
 /** Seed notes per workspace. */
 export const initialNotes: Record<TenantId, readonly NoteDoc[]> = {
-  northfold: [
+  talo: [
     {
       id: "nt-1",
       title: "Winter release readiness checklist",

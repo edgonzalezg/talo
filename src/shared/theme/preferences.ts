@@ -36,7 +36,7 @@ interface PreferencesStore extends Preferences {
   toggleSidebar: () => void;
 }
 
-export const PREFERENCES_KEY = "northfold.preferences";
+export const PREFERENCES_KEY = "talo.preferences";
 
 export const initialPreferences: Preferences = {
   scheme: "system",
@@ -86,7 +86,7 @@ export const usePreferences = create<PreferencesStore>()(
       migrate: (stored) => {
         const { theme, overrides = {}, ...rest } = stored as Partial<Look> &
           Preferences;
-        return { ...rest, looks: theme ? { northfold: { theme, overrides } } : {} };
+        return { ...rest, looks: theme ? { talo: { theme, overrides } } : {} };
       },
     },
   ),

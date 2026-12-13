@@ -40,7 +40,7 @@ const coreCourses: readonly Course[] = [
 
 /** Initial training catalog per workspace. */
 export const initialCourses: Record<TenantId, readonly Course[]> = {
-  northfold: coreCourses,
+  talo: coreCourses,
   "harbour-pine": coreCourses.slice(0, 2),
   lumen: coreCourses.slice(0, 2),
 };

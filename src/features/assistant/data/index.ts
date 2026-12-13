@@ -30,7 +30,7 @@ function createThread(
 
 /** Conversations from earlier days. */
 export const threadsByTenant: Record<TenantId, Thread[]> = {
-  northfold: [
+  talo: [
     createThread(
       "offsite",
       "2026-12-13T16:40:00",

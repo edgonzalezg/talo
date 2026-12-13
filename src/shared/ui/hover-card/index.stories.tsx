@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { HoverCard } from "./index";
 
 const meta = {
@@ -28,8 +28,8 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     const trigger = canvas.getByRole("button", { name: "Paloma Reyes" });
     await userEvent.hover(trigger);
-    await expect(
-      await within(document.body).findByText("Product Designer"),
-    ).toBeVisible();
+    await waitFor(() =>
+      expect(within(document.body).getByText("Product Designer")).toBeVisible(),
+    );
   },
 };
