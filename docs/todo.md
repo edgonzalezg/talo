@@ -2,24 +2,24 @@
 
 ## Quality
 
-- [ ] Stories beside the shared components, with `play` tests. None exist yet, so `test:stories` has nothing to run.
-- [ ] Visual baselines for `pnpm test:visual`.
-- [ ] Pages for error, loading and no permission.
+- [x] Stories beside the shared components, with `play` tests (`pnpm test:stories`).
+- [x] Visual baselines for `pnpm test:visual`.
+- [x] Pages for error, loading and no permission.
 
 ## Apps
 
-- [ ] Goals, notes with a rich text editor, timesheet, integrations.
-- [ ] Blog: list, article and editor.
-- [ ] Public profile of a person and of a company.
-- [ ] Help center with questions and support tickets.
-- [ ] Roles and permissions.
-- [ ] Store: products, orders and customers.
-- [ ] Logistics: deliveries on the map, with the routes it already draws.
-- [ ] Academy, pricing page and variants of the overview by area.
+- [x] Goals, notes with a rich text editor, timesheet, integrations.
+- [x] Blog: list, article and editor.
+- [x] Public profile of a person and of a company.
+- [x] Help center with questions and support tickets.
+- [x] Roles and permissions.
+- [x] Store: products, orders and customers.
+- [x] Logistics: deliveries on the map, with the routes it already draws.
+- [x] Academy, pricing page and variants of the overview by area.
 
 ## Components
 
-- [ ] Accordion, hover card, slider, progress, toolbar, skeleton, banner, pagination, breadcrumbs, stepper and tree, each one when a page needs it.
+- [x] Accordion, hover card, slider, progress, toolbar, skeleton, banner, pagination, breadcrumbs, stepper and tree, each one when a page needs it.
 
 ## References
 
