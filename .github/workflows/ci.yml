@@ -6,11 +6,9 @@ on:
     paths-ignore:
       - "**.md"
       - "docs/**"
+  # Runs on every pull request: main requires this check, and a skipped run would block the merge.
   pull_request:
     branches: [main]
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
   workflow_dispatch:
     inputs:
       run_browser_tests:
