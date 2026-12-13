@@ -4,7 +4,7 @@ import type { AppManifest } from "@/shared/lib/app-manifest";
 export const profilesManifest: AppManifest = {
   id: "profiles",
   title: "Public profiles",
-  description: "Public-facing pages for people and the workspace company.",
+  description: "What others see about your company and its people.",
   href: "/profiles",
   icon: IdentificationCardIcon,
 };
