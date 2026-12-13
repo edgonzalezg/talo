@@ -1,0 +1,104 @@
+# Synergy: the reference design. Indigo on cool gray, framed floating panels.
+meta:
+  id: synergy
+  name: Synergy
+  description: Indigo on cool gray, framed floating panels.
+  default: true
+
+ramp:
+  accent:
+    25: { $value: "#f5f8ff" }
+    50: { $value: "#eef4ff" }
+    100: { $value: "#e0eaff" }
+    200: { $value: "#c7d7fe" }
+    300: { $value: "#a4bcfd" }
+    400: { $value: "#8098f9" }
+    500: { $value: "#6172f3" }
+    600: { $value: "#444ce7" }
+    700: { $value: "#3538cd" }
+    800: { $value: "#2d31a6" }
+    900: { $value: "#2d3282" }
+    950: { $value: "#1f235b" }
+  light:
+    50: { $value: "#fafafa" }
+    100: { $value: "#f5f5f5" }
+    200: { $value: "#e9eaeb" }
+    300: { $value: "#d5d7da" }
+    600: { $value: "#535862" }
+    700: { $value: "#414651" }
+    800: { $value: "#252b37" }
+    900: { $value: "#181d27" }
+  dark:
+    50: { $value: "#f7f7f7" }
+    300: { $value: "#cecfd2" }
+    400: { $value: "#94979c" }
+    700: { $value: "#373a41" }
+    800: { $value: "#22262f" }
+    900: { $value: "#13161b" }
+    950: { $value: "#0c0e12" }
+
+color:
+  $type: color
+  canvas:
+    $value: { light: "{ramp.light.100}", dark: "#07080b" }
+  accent:
+    $value: { light: "{ramp.accent.600}", dark: "{ramp.accent.600}" }
+  accent-hover:
+    $value: { light: "{ramp.accent.700}", dark: "{ramp.accent.700}" }
+  accent-mark:
+    $value: { light: "{ramp.accent.500}", dark: "{ramp.accent.500}" }
+  accent-ink:
+    $value: { light: "{ramp.accent.700}", dark: "{ramp.accent.300}" }
+  accent-soft:
+    $value: { light: "{ramp.accent.50}", dark: "{ramp.accent.950}" }
+  accent-line:
+    $value: { light: "{ramp.accent.200}", dark: "{ramp.accent.800}" }
+  on-accent:
+    $value: { light: "#ffffff", dark: "#ffffff" }
+  focus:
+    $value: { light: "{ramp.accent.500}", dark: "{ramp.accent.400}" }
+  # Checked with the dataviz palette validator, all pairs, both modes.
+  chart-1:
+    $value: { light: "#444ce7", dark: "#6172f3" }
+  chart-2:
+    $value: { light: "#d9772b", dark: "#d97c22" }
+  chart-3:
+    $value: { light: "#2a9d74", dark: "#279e77" }
+
+radius:
+  sm: { $value: "6px" }
+  md: { $value: "8px" }
+  lg: { $value: "12px" }
+  frame: { $value: "12px" }
+  avatar: { $value: "999px" }
+
+default:
+  border-width: { $value: "1px" }
+
+border-width:
+  frame: { $value: "1px" }
+
+shadow:
+  control: { $value: "0 1px 2px light-dark(rgb(10 13 18 / 0.05), transparent)" }
+  frame: { $value: "0 1px 2px light-dark(rgb(10 13 18 / 0.04), transparent), 0 10px 24px -18px light-dark(rgb(10 13 18 / 0.18), rgb(0 0 0 / 0.5))" }
+  raised: { $value: "0 8px 20px -6px light-dark(rgb(10 13 18 / 0.14), rgb(0 0 0 / 0.6))" }
+  dialog: { $value: "0 24px 48px -12px light-dark(rgb(10 13 18 / 0.22), rgb(0 0 0 / 0.7))" }
+
+spacing:
+  control: { $value: "2.25rem" }
+  row: { $value: "3.25rem" }
+  inset: { $value: "0.75rem" }
+
+font:
+  sans: { $value: "var(--font-hanken), ui-sans-serif, system-ui, sans-serif" }
+  display: { $value: "var(--font-hanken), ui-sans-serif, system-ui, sans-serif" }
+  mono: { $value: "var(--font-plex-mono), ui-monospace, monospace" }
+
+font-weight:
+  title: { $value: "600" }
+
+tracking:
+  title: { $value: "-0.012em" }
+
+root:
+  size: { $value: "100%" }
