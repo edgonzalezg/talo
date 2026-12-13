@@ -50,16 +50,8 @@ export function Academy() {
     <Sheet>
       <SheetBar
         title="Curriculum"
-        meta={`${completedCount} of ${allLessons.length} lessons completed`}
+        meta={`${completedCount} of ${allLessons.length} lessons · ${overallPercent}% completed`}
       />
-      <SheetSection className="border-b border-line">
-        <Progress
-          label="Workspace training progress"
-          value={overallPercent}
-          valueText={`${overallPercent}% (${completedCount}/${allLessons.length} lessons)`}
-          tone={overallPercent === 100 ? "success" : "accent"}
-        />
-      </SheetSection>
       <div className="grid lg:grid-cols-[20rem_minmax(0,1fr)]">
         <div className="border-line py-3 lg:border-e max-lg:border-b">
           <p className="px-5 pb-2 text-xs font-medium text-ink-subtle">
@@ -103,6 +95,7 @@ export function Academy() {
               label="Course completion"
               value={courseProgress}
               tone={courseProgress === 100 ? "success" : "accent"}
+              className="max-w-sm"
             />
           </SheetSection>
           <Accordion
