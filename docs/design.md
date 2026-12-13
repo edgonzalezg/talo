@@ -10,6 +10,7 @@ The base is [Synergy](https://synergy-platform.vercel.app/): a floating sidebar 
 4. Icons only where they help to find something: navigation, icon buttons and file types. Never as decoration beside a title.
 5. One primary button per view.
 6. Text says what happens, in plain sentences. No slogans.
+7. Never stack consecutive horizontal bars (`Progress`, `Stepper`, `Slider`) across a view. One progress indicator per section is the ceiling; show headline totals as tabular figures instead of another bar.
 
 ## Themes
 
@@ -22,6 +23,10 @@ The base is [Synergy](https://synergy-platform.vercel.app/): a floating sidebar 
 ## Layout
 
 - `Sheet`, `SheetBar` and `SheetSection` build pages. `SplitView` with `PickList` shows a list beside a detail. `DataTable` shows rows.
+- `Stepper` uses hairline cells with a single thin top accent bar and square mark on the active step only; completed steps use a quiet check mark, upcoming steps use a muted number. Never color every step bar bright green.
+- `Progress` and `Meter` use a 4 px (`h-1`) hairline track. Avoid full-width progress strips above tables or steppers; constrain progress bars to a ledger cell or narrow column (`max-w-sm`).
+- Repeated `Slider` controls (such as key results) sit compactly (`w-48` / `12rem`) inside ledger rows using the default neutral ink fill (`tone="neutral"`), never stretched full-width in bright accent color. Reserve `tone="accent"` for one standalone calculator slider.
+- `Accordion`, `Banner`, `Breadcrumbs`, `HoverCard`, `Pagination`, `RichEditor`, `Skeleton`, `Toolbar` and `Tree` follow the same hairline-and-ink language.
 - The navbar floats with a blurred background. Only surfaces that float over content may blur.
 - Scrollbars float over the content (`ScrollArea`). Scroll is native.
 - Pages fit 390 px without sideways scroll.
