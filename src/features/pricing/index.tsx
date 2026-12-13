@@ -54,6 +54,7 @@ export function Pricing() {
         <div className="max-w-md">
           <Slider
             label="Estimated team size"
+            tone="accent"
             min={1}
             max={60}
             step={1}
