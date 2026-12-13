@@ -166,21 +166,35 @@ export function Timesheet() {
           Log hours
         </Button>
       </SheetBar>
-      <SheetSection className="grid gap-6 border-b border-line md:grid-cols-2">
-        <Progress
-          label="Team capacity logged"
-          value={total}
-          max={weeklyTargetHours}
-          valueText={`${total.toFixed(1)} of ${weeklyTargetHours} h`}
-          tone={total >= weeklyTargetHours ? "success" : "accent"}
-        />
-        <Progress
-          label="Billable share"
-          value={total > 0 ? Math.round((billable / total) * 100) : 0}
-          valueText={`${total > 0 ? Math.round((billable / total) * 100) : 0}% billable`}
-          tone="success"
-        />
-      </SheetSection>
+      <div className="grid divide-y divide-line border-b border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <SheetSection className="py-4">
+          <p className="text-xs text-ink-subtle">Logged this week</p>
+          <p className="mt-1 font-display text-2xl font-title tracking-title tabular-nums">
+            {total.toFixed(1)} h
+          </p>
+          <p className="mt-0.5 text-xs text-ink-subtle">
+            of {weeklyTargetHours} h weekly target
+          </p>
+        </SheetSection>
+        <SheetSection className="py-4">
+          <p className="text-xs text-ink-subtle">Billable share</p>
+          <p className="mt-1 font-display text-2xl font-title tracking-title tabular-nums">
+            {total > 0 ? Math.round((billable / total) * 100) : 0}%
+          </p>
+          <p className="mt-0.5 text-xs text-ink-subtle tabular-nums">
+            {billable.toFixed(1)} h billable
+          </p>
+        </SheetSection>
+        <SheetSection className="flex flex-col justify-center py-4">
+          <Progress
+            label="Weekly capacity"
+            value={total}
+            max={weeklyTargetHours}
+            valueText={`${Math.min(100, Math.round((total / weeklyTargetHours) * 100))}%`}
+            tone={total >= weeklyTargetHours ? "success" : "accent"}
+          />
+        </SheetSection>
+      </div>
       <DataTable
         caption="Weekly timesheet entries"
         columns={columns}
