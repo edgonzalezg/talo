@@ -1,26 +1,304 @@
+@import "overlayscrollbars/overlayscrollbars.css";
 @import "tailwindcss";
+@import "../shared/theme/generated/index.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@source "../../node_modules/streamdown/dist";
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@custom-variant rail (&:is([data-sidebar="collapsed"] .app-rail, [data-sidebar="collapsed"] .app-rail *));
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@custom-variant dark {
+  &:where([data-scheme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where([data-scheme="system"] *) {
+      @slot;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme {
+  --container-8xl: 96rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-appear: appear 180ms var(--ease-out);
+  --animate-page: appear 320ms var(--ease-out);
+  --animate-fill: fill-up 700ms var(--ease-out) backwards;
+  --animate-draw: draw 900ms var(--ease-in-out) backwards;
+  --animate-dot: dot 240ms var(--ease-out) 760ms backwards;
+  --animate-ring: ring 520ms var(--ease-out);
+  --animate-nudge: nudge 320ms var(--ease-out);
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+
+  @keyframes fill-up {
+    from {
+      scale: 0 1;
+    }
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  @keyframes dot {
+    from {
+      opacity: 0;
+      scale: 0.4;
+    }
+  }
+
+  @keyframes ring {
+    20% {
+      rotate: 14deg;
+    }
+    45% {
+      rotate: -11deg;
+    }
+    70% {
+      rotate: 6deg;
+    }
+  }
+
+  @keyframes nudge {
+    25% {
+      translate: -4px 0;
+    }
+    60% {
+      translate: 3px 0;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    font-size: var(--ds-root-size);
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(5rem + 2 * var(--ds-spacing-inset));
+  }
+
+  [data-scheme="light"] {
+    color-scheme: light;
+  }
+
+  [data-scheme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--ds-color-canvas);
+    color: var(--ds-color-ink);
+    font-family: var(--ds-font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--ds-font-display);
+    font-weight: var(--ds-font-weight-title);
+    letter-spacing: var(--ds-tracking-title);
+    text-wrap: balance;
+  }
+
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--ds-color-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--ds-color-accent-line);
+    color: var(--ds-color-ink);
+  }
+
+  ::placeholder {
+    color: var(--ds-color-ink-subtle);
+  }
+}
+
+@utility press {
+  transition:
+    scale 140ms var(--ease-out),
+    background-color 140ms var(--ease-out),
+    border-color 140ms var(--ease-out),
+    color 140ms var(--ease-out);
+
+  &:active:not([data-disabled], :disabled) {
+    scale: 0.97;
+  }
+}
+
+@utility panel {
+  border: var(--ds-border-width-frame) solid var(--ds-color-line);
+  border-radius: var(--ds-radius-frame);
+  background-color: var(--panel-fill, var(--ds-color-surface));
+  box-shadow: var(--ds-shadow-frame);
+}
+
+/* Frosted panel, only for layers that content scrolls under. */
+@utility glass {
+  --panel-fill: color-mix(in oklab, var(--ds-color-surface) 72%, transparent);
+
+  backdrop-filter: blur(18px) saturate(1.5);
+
+  @media (prefers-reduced-transparency: reduce) {
+    --panel-fill: var(--ds-color-surface);
+
+    backdrop-filter: none;
+  }
+}
+
+/* Grid of dots that fades toward the edges, behind pages with one panel. */
+@utility dotted {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(var(--ds-color-line-control) 1px, transparent 1px) 0 0 / 1.25rem 1.25rem;
+    mask-image: radial-gradient(60% 60% at 50% 45%, black, transparent);
+  }
+}
+
+@utility stagger {
+  & > * {
+    animation: var(--animate-page) backwards;
+    animation-delay: calc(min(sibling-index(), 12) * 28ms);
+  }
+}
+
+@utility popup {
+  --popup-shift: 0 -6px;
+
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity 180ms var(--ease-out),
+    scale 180ms var(--ease-out),
+    translate 180ms var(--ease-out);
+
+  &[data-side="top"] {
+    --popup-shift: 0 6px;
+  }
+
+  &[data-side="right"],
+  &[data-side="inline-end"] {
+    --popup-shift: -6px 0;
+  }
+
+  &[data-side="left"],
+  &[data-side="inline-start"] {
+    --popup-shift: 6px 0;
+  }
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    scale: 0.96;
+    translate: var(--popup-shift);
+  }
+
+  &[data-ending-style] {
+    transition-duration: 120ms;
+  }
+
+  &[data-instant] {
+    transition-duration: 0ms;
+  }
+}
+
+/* Scrollbars float over the content, so they never take layout space. */
+.os-theme-app {
+  --os-size: 11px;
+  --os-padding-perpendicular: 3px;
+  --os-padding-axis: 4px;
+  --os-handle-border-radius: var(--ds-radius-avatar);
+  --os-handle-bg: color-mix(in oklab, var(--ds-color-ink) 24%, transparent);
+  --os-handle-bg-hover: color-mix(in oklab, var(--ds-color-ink) 40%, transparent);
+  --os-handle-bg-active: color-mix(in oklab, var(--ds-color-ink) 52%, transparent);
+  --os-handle-min-size: 36px;
+  --os-handle-interactive-area-offset: 3px;
+}
+
+/* Credits of the map data, in the colors of the theme. */
+.maplibregl-map {
+  .maplibregl-popup {
+    z-index: 30;
+  }
+
+  .maplibregl-popup-tip {
+    display: none;
+  }
+
+  .maplibregl-popup-content {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .maplibregl-ctrl-attrib.maplibregl-compact {
+    border-radius: var(--ds-radius-md);
+    background: var(--ds-color-raised);
+    color: var(--ds-color-ink-subtle);
+    font-family: var(--ds-font-sans);
+  }
+
+  .maplibregl-ctrl-attrib a {
+    color: inherit;
+  }
+
+  .maplibregl-ctrl-attrib-button {
+    background-color: transparent;
+
+    @variant dark {
+      filter: invert(1);
+    }
+  }
+}
+
+body > .os-scrollbar {
+  z-index: 60;
+}
+
+/* The new color scheme opens as a circle from the button that changed it. */
+:root:active-view-transition-type(scheme) {
+  &::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  &::view-transition-new(root) {
+    animation: reveal 480ms var(--ease-in-out);
+    mix-blend-mode: normal;
+  }
+}
+
+@keyframes reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--reveal-x) var(--reveal-y));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-delay: 0ms !important;
+    animation-duration: 1ms !important;
+    scroll-behavior: auto !important;
+    transition-property: opacity, color, background-color, border-color !important;
+  }
 }
