@@ -29,7 +29,7 @@ export function getPageRange(page: number, totalPages: number): (number | "ellip
   return pages;
 }
 
-/** Page switcher with previous/next buttons and accessible page status. */
+/** Page switcher with previous/next buttons; hidden while everything fits in one page. */
 export function Pagination({
   page,
   totalPages,
@@ -40,6 +40,7 @@ export function Pagination({
   const safeTotal = Math.max(1, totalPages);
   const current = Math.min(Math.max(1, page), safeTotal);
   const items = getPageRange(current, safeTotal);
+  if (safeTotal === 1) return null;
 
   return (
     <nav
@@ -76,7 +77,7 @@ export function Pagination({
             <Button
               key={item}
               size="sm"
-              variant={item === current ? "primary" : "ghost"}
+              variant={item === current ? "outline" : "ghost"}
               aria-current={item === current ? "page" : undefined}
               onClick={() => onPageChange(item)}
               className="min-w-8 tabular-nums"
