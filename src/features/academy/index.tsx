@@ -1,138 +1,60 @@
 "use client";
 
 import { useState } from "react";
-import { toast } from "sonner";
-import { getPerson } from "@/shared/lib/people";
-import { Accordion } from "@/shared/ui/accordion";
-import { Avatar } from "@/shared/ui/avatar";
-import { Breadcrumbs } from "@/shared/ui/breadcrumbs";
-import { Button } from "@/shared/ui/button";
-import { Progress } from "@/shared/ui/progress";
-import { Sheet, SheetBar, SheetSection } from "@/shared/ui/sheet";
-import { Status } from "@/shared/ui/status";
-import { Tree, type TreeNode } from "@/shared/ui/tree";
-import { getCourseProgress, useAcademy } from "./model/store";
+import { PickList } from "@/shared/ui/pick-list";
+import { Sheet, SheetBar } from "@/shared/ui/sheet";
+import { SplitView } from "@/shared/ui/split-view";
+import { CourseDetail } from "./components/course-detail";
+import { countDone, useAcademy } from "./model/store";
 
-/** Internal academy with curriculum tree, progress indicators and syllabus accordion. */
+/** Courses of the workspace beside the lessons of the open one. */
 export function Academy() {
-  const { courses, toggleLesson } = useAcademy();
-  const [selectedId, setSelectedId] = useState(courses[0]?.id ?? "crs-1");
+  const courses = useAcademy((state) => state.courses);
+  const [selectedId, setSelectedId] = useState(courses[0].id);
+  const [showDetail, setShowDetail] = useState(false);
 
-  const activeCourse =
-    courses.find(
-      (course) =>
-        course.id === selectedId ||
-        course.lessons.some((lesson) => lesson.id === selectedId),
-    ) ?? courses[0];
-
-  const allLessons = courses.flatMap((course) => course.lessons);
-  const completedCount = allLessons.filter((lesson) => lesson.completed).length;
-  const overallPercent =
-    allLessons.length > 0
-      ? Math.round((completedCount / allLessons.length) * 100)
-      : 0;
-
-  const curriculumTree: TreeNode[] = courses.map((course) => ({
-    id: course.id,
-    label: course.title,
-    meta: `${getCourseProgress(course)}%`,
-    children: course.lessons.map((lesson) => ({
-      id: lesson.id,
-      label: lesson.title,
-      meta: lesson.completed ? "Done" : `${lesson.durationMin}m`,
-    })),
-  }));
-
-  const instructor = getPerson(activeCourse.instructor);
-  const courseProgress = getCourseProgress(activeCourse);
+  const active = courses.find(({ id }) => id === selectedId) ?? courses[0];
+  const total = courses.reduce((sum, { lessons }) => sum + lessons.length, 0);
+  const done = courses.reduce((sum, course) => sum + countDone(course), 0);
 
   return (
     <Sheet>
       <SheetBar
-        title="Curriculum"
-        meta={`${completedCount} of ${allLessons.length} lessons · ${overallPercent}% completed`}
+        title={`${done} of ${total} lessons done`}
+        meta={`${courses.length} ${courses.length === 1 ? "course" : "courses"}`}
       />
-      <div className="grid lg:grid-cols-[20rem_minmax(0,1fr)]">
-        <div className="border-line py-3 lg:border-e max-lg:border-b">
-          <p className="px-5 pb-2 text-xs font-medium text-ink-subtle">
-            Courses & lessons
-          </p>
-          <Tree
-            label="Course curriculum"
-            nodes={curriculumTree}
-            selectedId={selectedId}
-            onSelect={setSelectedId}
-            defaultExpanded={courses.map((course) => course.id)}
+      <SplitView
+        showDetail={showDetail}
+        list={
+          <PickList
+            label="Courses"
+            items={courses}
+            selectedId={active.id}
+            onSelect={(id) => {
+              setSelectedId(id);
+              setShowDetail(true);
+            }}
+            renderItem={(course) => (
+              <span className="grid gap-1">
+                <span className="font-medium text-ink">{course.title}</span>
+                <span className="flex justify-between gap-2 text-xs text-ink-subtle">
+                  {course.track}
+                  <span className="tabular-nums">
+                    {countDone(course)} of {course.lessons.length}
+                  </span>
+                </span>
+              </span>
+            )}
           />
-        </div>
-        <div className="min-w-0">
-          <SheetSection className="space-y-4">
-            <Breadcrumbs
-              items={[
-                { label: "Academy" },
-                { label: activeCourse.track },
-                { label: activeCourse.title },
-              ]}
-            />
-            <div className="space-y-2">
-              <Status
-                tone={courseProgress === 100 ? "success" : "accent"}
-                className="text-xs"
-              >
-                {activeCourse.track} · {courseProgress}% complete
-              </Status>
-              <h2 className="text-2xl">{activeCourse.title}</h2>
-              <p className="max-w-2xl text-sm text-ink-subtle">
-                {activeCourse.description}
-              </p>
-            </div>
-            <div className="flex items-center gap-2.5 text-sm text-ink-muted">
-              <Avatar name={instructor.name} size="sm" />
-              <span>{instructor.name}</span>
-              <span className="text-ink-subtle">· {instructor.title}</span>
-            </div>
-            <Progress
-              label="Course completion"
-              value={courseProgress}
-              tone={courseProgress === 100 ? "success" : "accent"}
-              className="max-w-sm"
-            />
-          </SheetSection>
-          <Accordion
-            defaultValue={[activeCourse.lessons[0]?.id ?? ""]}
-            items={activeCourse.lessons.map((lesson) => ({
-              value: lesson.id,
-              title: lesson.title,
-              meta: `${lesson.durationMin} min · ${lesson.completed ? "Completed" : "Pending"}`,
-              content: (
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <p className="max-w-xl leading-6">{lesson.summary}</p>
-                  <Button
-                    size="sm"
-                    variant={lesson.completed ? "outline" : "primary"}
-                    onClick={() => {
-                      toggleLesson(activeCourse.id, lesson.id);
-                      toast(
-                        lesson.completed
-                          ? `Marked "${lesson.title}" incomplete`
-                          : `Completed "${lesson.title}"`,
-                        {
-                          action: {
-                            label: "Undo",
-                            onClick: () => toggleLesson(activeCourse.id, lesson.id),
-                          },
-                        },
-                      );
-                    }}
-                  >
-                    {lesson.completed ? "Mark incomplete" : "Mark complete"}
-                  </Button>
-                </div>
-              ),
-            }))}
+        }
+        detail={
+          <CourseDetail
+            key={active.id}
+            course={active}
+            onBack={() => setShowDetail(false)}
           />
-        </div>
-      </div>
+        }
+      />
     </Sheet>
   );
 }

@@ -8,11 +8,9 @@ interface AcademyState {
   toggleLesson: (courseId: string, lessonId: string) => void;
 }
 
-/** Computes rounded completion percentage for one course. */
-export function getCourseProgress(course: Course) {
-  if (course.lessons.length === 0) return 0;
-  const done = course.lessons.filter((lesson) => lesson.completed).length;
-  return Math.round((done / course.lessons.length) * 100);
+/** Counts the finished lessons of a course. */
+export function countDone({ lessons }: Course) {
+  return lessons.filter(({ completed }) => completed).length;
 }
 
 /** Workspace-scoped store for academy courses and lesson progress. */

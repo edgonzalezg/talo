@@ -1,14 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { getCourseProgress, useAcademy } from "@/features/academy/model/store";
+import { countDone, useAcademy } from "@/features/academy/model/store";
 
 describe("academy store", () => {
-  it("toggles lesson completion and updates course percentage", () => {
+  it("toggles a lesson and counts it as done", () => {
     const store = useAcademy.forTenant("talo");
     const [course] = store.getState().courses;
-    const before = getCourseProgress(course);
     const pending = course.lessons.find((lesson) => !lesson.completed)!;
     store.getState().toggleLesson(course.id, pending.id);
     const updated = store.getState().courses.find((item) => item.id === course.id)!;
-    expect(getCourseProgress(updated)).toBeGreaterThan(before);
+    expect(countDone(updated)).toBe(countDone(course) + 1);
   });
 });

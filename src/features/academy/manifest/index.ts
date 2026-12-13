@@ -4,7 +4,7 @@ import type { AppManifest } from "@/shared/lib/app-manifest";
 export const academyManifest: AppManifest = {
   id: "academy",
   title: "Academy",
-  description: "Guided courses, hands-on playbooks and lesson completion tracking.",
+  description: "Short courses on how the company works.",
   href: "/academy",
   icon: GraduationCapIcon,
 };
