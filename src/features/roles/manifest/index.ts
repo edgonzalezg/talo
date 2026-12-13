@@ -4,7 +4,7 @@ import type { AppManifest } from "@/shared/lib/app-manifest";
 export const rolesManifest: AppManifest = {
   id: "roles",
   title: "Roles & permissions",
-  description: "Access rules per workspace role across every module.",
+  description: "What each role can see and change.",
   href: "/roles",
   icon: ShieldCheckIcon,
 };
