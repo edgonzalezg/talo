@@ -178,3 +178,9 @@ pnpm cf:deploy
 - [**CLAUDE.md**](CLAUDE.md) — Architecture boundaries, engineering conventions and agent rules
 - [**docs/design.md**](docs/design.md) — Visual principles, theme tokens, layout restraint and interaction standards
 - [**docs/todo.md**](docs/todo.md) — Completed checklist and reference inspirations
+
+---
+
+## License
+
+Talo is open source under the [Apache License 2.0](LICENSE). You can use, modify and distribute it, also in commercial products. Keep the [NOTICE](NOTICE) and the license with your copies, and state the files you changed.
