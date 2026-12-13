@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // The container copies only this self-contained server.
+  output: process.env.BUILD_STANDALONE ? "standalone" : undefined,
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
