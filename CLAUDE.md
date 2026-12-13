@@ -13,6 +13,7 @@ Multitenant SaaS dashboard with sample data and no backend. Read `docs/design.md
 | `pnpm test:unit` · `pnpm test:stories` | Vitest unit tests; Storybook browser `play` and a11y checks |
 | `pnpm test:e2e` · `pnpm test:visual` | Playwright against a production build; visual snapshot suite |
 | `pnpm docker:up` | Production container on :3000 |
+| `pnpm cf:preview` · `pnpm cf:deploy` | Cloudflare Worker, locally or at `talo.edggdev.cloud` |
 
 ## Folders
 
@@ -44,6 +45,7 @@ The flow goes one way: `app → shell → features → shared`. ESLint enforces 
 - Dates come from `sampleNow()`, never from the real clock, so server and browser render the same.
 - React Compiler is on: no `setState` in effects, no mutation of state, and no `Date.now()` in render or form submit handlers (use `crypto.randomUUID()` for new client IDs).
 - Next.js 16 route boundaries: `error.tsx` takes `{ error: unknown; retry: () => void }`, `loading.tsx` uses `Skeleton`, and `forbidden.tsx` works with `experimental.authInterrupts` and `forbidden()`.
+- Keep `cacheComponents` off: OpenNext cannot serve partial pages on Workers yet. Keep browser-only libraries out of the server bundle, because the free plan allows 3 MB compressed.
 - Note: in `next dev`, Next.js 16.5's dev-only `NavigationPromisesContext` inside `usePathname()`/`useSearchParams()` can emit React 19's `conditional-use-of-use` warning when a transition suspends; production builds strip that branch. Do not chase it inside feature code.
 - A new app needs its feature folder, a route, an entry in `src/shell/navigation`, a row in `src/__tests__/e2e/support/routes.ts` and updated visual baselines (`playwright test -c config/playwright.config.ts --project visual --update-snapshots`).
 - Do not stack consecutive horizontal bars (`Progress`, `Stepper`, `Slider`) or stretch repeated sliders across full-width panes; follow the restraint rules in `docs/design.md`.

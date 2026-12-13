@@ -53,7 +53,7 @@
 | **Work** | Overview, Inbox, Schedule, Board, Goals, Notes, Timesheet, Assistant | Area perspectives (`Executive`, `Sales`, `Operations`, `Finance`), Kanban drag-and-drop, OKRs & milestones, rich text editor, weekly time approval, streaming AI assistant |
 | **Customers** | Directory, Map, Store, Logistics, Blog, Public Profiles | Interactive MapLibre clusters & arcs, catalog/orders/buyers storefront, delivery route tracking, blog reader & editor, person & company public profiles |
 | **Money** | Analytics, Billing, Pricing, Invoices, Expenses | Recharts analytics with table mode, plan & usage meters, interactive seat calculator, real PDF invoice downloads (`@react-pdf/renderer`), expense approval with Undo |
-| **Workspace** | Teams, Roles & Permissions, Integrations, File Vault, Activity, Help Center, Academy, Settings | Module permission tree, signed webhook relay config, drag-and-drop vault, searchable FAQ & support tickets, course curriculum tracker, appearance fine-tuning |
+| **Workspace** | Teams, Roles & Permissions, Integrations, File Vault, Activity, Help Center, Academy, Settings | Permissions per role, connected tools, drag-and-drop vault, searchable FAQ & support tickets, course curriculum tracker, appearance fine-tuning |
 | **Account & System** | Sign in, Sign up, Verify, Reset, Welcome, Workspaces, Error, Loading, 403 Forbidden, 404 | Complete auth flow, workspace creation wizard, Next.js 16 `error.tsx` / `loading.tsx` / `forbidden.tsx` boundaries |
 
 ---
@@ -128,6 +128,15 @@ pnpm docker:up
 
 The standalone Next.js container runs on [http://localhost:3000](http://localhost:3000) with a built-in healthcheck against `/sign-in`. Stop it with `pnpm docker:down`.
 
+### Cloudflare Workers
+
+```bash
+pnpm exec wrangler login
+pnpm cf:deploy
+```
+
+[OpenNext](https://opennext.js.org/cloudflare) turns the build into the Worker described in [`wrangler.jsonc`](wrangler.jsonc), served at `talo.edggdev.cloud`. Use `pnpm cf:preview` to try the same Worker locally first.
+
 > [!TIP]
 > **Optional AI & Map behavior**
 > - The **Assistant** returns workspace-aware sample replies out of the box. Set `ANTHROPIC_API_KEY` to connect live Anthropic streaming.
@@ -158,6 +167,7 @@ The standalone Next.js container runs on [http://localhost:3000](http://localhos
 | `pnpm test:visual` | Runs Playwright visual regression snapshots across themes & modes |
 | `pnpm storybook` | Opens Storybook 11 on `:6006` |
 | `pnpm docker:up` / `down` | Starts or stops the production Docker Compose stack |
+| `pnpm cf:preview` / `cf:deploy` | Builds the Cloudflare Worker, then runs it locally or publishes it |
 
 </details>
 
