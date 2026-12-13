@@ -11,7 +11,7 @@
 </p>
 
 <p>
-  <img alt="CI" src="https://img.shields.io/github/actions/workflow/status/edgonzalezg/talo/ci.yml?branch=main&label=CI&style=flat-square" />
+  <a href="https://github.com/edgonzalezg/talo/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/edgonzalezg/talo/actions/workflows/ci.yml/badge.svg?branch=main" /></a>
   <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16.5-111111?style=flat-square&logo=nextdotjs" />
   <img alt="React 19" src="https://img.shields.io/badge/React-19.3-149ECA?style=flat-square&logo=react" />
   <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind-4.3-38BDF8?style=flat-square&logo=tailwindcss" />
