@@ -1,0 +1,44 @@
+{
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "typescript.preferences.importModuleSpecifier": "shortest",
+  "typescript.preferences.preferTypeOnlyAutoImports": true,
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  "editor.quickSuggestions": {
+    "strings": "on"
+  },
+  "tailwindCSS.experimental.configFile": "src/app/globals.css",
+  "tailwindCSS.classFunctions": ["cn", "cva"],
+  "vitest.rootConfig": "config/vitest.config.ts",
+  "workbench.editor.customLabels.patterns": {
+    "**/src/features/*/index.tsx": "${dirname} (feature)",
+    "**/src/features/*/{data,manifest}/index.ts": "${dirname(1)} ${dirname}",
+    "**/src/{shared/ui,shell}/*/index.{ts,tsx}": "${dirname}",
+    "**/src/app/**/{page,layout,route}.{ts,tsx}": "${dirname} (${filename})"
+  },
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    "package.json": "pnpm-lock.yaml, pnpm-workspace.yaml, .gitignore, .dockerignore",
+    "tsconfig.json": "next-env.d.ts, *.tsbuildinfo, next.config.ts, eslint.config.mjs",
+    "README.md": "AGENTS.md, CLAUDE.md"
+  },
+  "files.exclude": {
+    "**/.next": true,
+    "**/node_modules": true
+  },
+  "search.exclude": {
+    "pnpm-lock.yaml": true,
+    "src/shared/theme/generated": true,
+    "public/maplibre": true
+  }
+}
