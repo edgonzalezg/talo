@@ -1,4 +1,10 @@
-export type EntryStatus = "draft" | "submitted" | "approved";
+export const entryStates = [
+  { value: "draft", label: "Draft" },
+  { value: "submitted", label: "Submitted" },
+  { value: "approved", label: "Approved" },
+] as const;
+
+export type EntryStatus = (typeof entryStates)[number]["value"];
 
 /** Single logged time block tied to a person and project. */
 export interface TimeEntry {

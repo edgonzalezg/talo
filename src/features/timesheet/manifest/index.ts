@@ -4,7 +4,7 @@ import type { AppManifest } from "@/shared/lib/app-manifest";
 export const timesheetManifest: AppManifest = {
   id: "timesheet",
   title: "Timesheet",
-  description: "Weekly hours logged by project, ready for approval and billing.",
+  description: "Where the hours of the week went and who approves them.",
   href: "/timesheet",
   icon: ClockCountdownIcon,
 };

@@ -1,8 +1,6 @@
 import type { TenantId } from "@/shared/tenancy/tenants";
 import type { TimeEntry } from "../model/types";
 
-export const weeklyTargetHours = 40;
-
 export const projectOptions: Record<TenantId, readonly string[]> = {
   talo: ["Winter Release", "Harbour & Pine Migration", "Design System", "Support Operations"],
   "harbour-pine": ["Nordic Showroom", "Oak Chair Prototype", "Trade Fulfillment"],
