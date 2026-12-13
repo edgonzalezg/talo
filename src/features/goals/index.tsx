@@ -8,7 +8,6 @@ import { Avatar } from "@/shared/ui/avatar";
 import { Button } from "@/shared/ui/button";
 import { EmptyState } from "@/shared/ui/empty-state";
 import { PickList } from "@/shared/ui/pick-list";
-import { Progress } from "@/shared/ui/progress";
 import { Segmented } from "@/shared/ui/segmented";
 import { Sheet, SheetBar, SheetSection } from "@/shared/ui/sheet";
 import { Slider } from "@/shared/ui/slider";
@@ -41,7 +40,7 @@ const labelByStatus: Record<GoalStatus, string> = {
   completed: "Completed",
 };
 
-/** Objectives and key results workspace with live progress sliders. */
+/** Objectives and key results workspace with compact inline progress controls. */
 export function Goals() {
   const { goals, setResultProgress, setStage, addGoal, removeGoal, restoreGoal } =
     useGoals();
@@ -143,8 +142,8 @@ export function Goals() {
                 <BackButton onClick={() => setShowDetail(false)}>
                   All goals
                 </BackButton>
-                <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
-                  <div className="min-w-0 space-y-1">
+                <div className="mt-2 flex flex-wrap items-start justify-between gap-6">
+                  <div className="min-w-0 flex-1 space-y-1.5">
                     <Status tone={toneByStatus[active.status]} className="text-xs">
                       {labelByStatus[active.status]} · {active.quarter}
                     </Status>
@@ -152,35 +151,32 @@ export function Goals() {
                     <p className="max-w-2xl text-sm text-ink-subtle">
                       {active.summary}
                     </p>
+                    <div className="flex items-center gap-2.5 pt-2 text-sm text-ink-muted">
+                      <Avatar name={getPerson(active.owner).name} size="sm" />
+                      <span>{getPerson(active.owner).name}</span>
+                      <span className="text-ink-subtle">
+                        · {getPerson(active.owner).title}
+                      </span>
+                    </div>
                   </div>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => handleDelete(active.id)}
-                  >
-                    <TrashIcon size={14} aria-hidden />
-                    Remove
-                  </Button>
-                </div>
-                <div className="mt-4 flex items-center gap-2.5 text-sm text-ink-muted">
-                  <Avatar name={getPerson(active.owner).name} size="sm" />
-                  <span>{getPerson(active.owner).name}</span>
-                  <span className="text-ink-subtle">
-                    · {getPerson(active.owner).title}
-                  </span>
-                </div>
-                <div className="mt-5">
-                  <Progress
-                    label="Overall completion"
-                    value={getGoalCompletion(active)}
-                    tone={
-                      active.status === "completed"
-                        ? "success"
-                        : active.status === "at-risk"
-                          ? "warning"
-                          : "accent"
-                    }
-                  />
+                  <div className="flex shrink-0 items-center gap-4">
+                    <div className="text-end">
+                      <p className="font-display text-3xl leading-none font-title tracking-title tabular-nums">
+                        {getGoalCompletion(active)}%
+                      </p>
+                      <p className="mt-1 text-xs text-ink-subtle">
+                        Overall completion
+                      </p>
+                    </div>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => handleDelete(active.id)}
+                    >
+                      <TrashIcon size={14} aria-hidden />
+                      Remove
+                    </Button>
+                  </div>
                 </div>
               </SheetSection>
               <SheetSection
@@ -194,23 +190,35 @@ export function Goals() {
                 />
               </SheetSection>
               <SheetSection title="Key results">
-                <div className="space-y-5">
+                <ul className="divide-y divide-line-faint">
                   {active.results.map((result) => (
-                    <div
+                    <li
                       key={result.id}
-                      className="border-b border-line-faint pb-4 last:border-b-0 last:pb-0"
+                      className="grid gap-x-6 gap-y-2 py-3.5 first:pt-0 last:pb-0 md:grid-cols-[minmax(0,1fr)_12rem_3.5rem] md:items-center"
                     >
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium text-ink">
+                          {result.label}
+                        </p>
+                        <p className="text-xs text-ink-subtle">
+                          Target {result.target}
+                        </p>
+                      </div>
                       <Slider
+                        hideHeader
                         label={result.label}
                         value={result.progress}
                         onValueChange={(value) =>
                           setResultProgress(active.id, result.id, value)
                         }
-                        valueText={`${result.progress}% · target ${result.target}`}
+                        valueText={`${result.progress}%`}
                       />
-                    </div>
+                      <p className="text-sm font-medium tabular-nums text-ink md:text-end">
+                        {result.progress}%
+                      </p>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </SheetSection>
             </div>
           ) : (
