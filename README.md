@@ -22,6 +22,7 @@
 </p>
 
 <p>
+  <a href="https://talo.edggdev.cloud"><strong>Live demo</strong></a> ·
   <a href="#apps--modules">Apps</a> ·
   <a href="#theme-system">Themes</a> ·
   <a href="#architecture">Architecture</a> ·
