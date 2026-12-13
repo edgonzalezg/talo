@@ -1,0 +1,268 @@
+# Choices a person can layer on top of any theme from Settings.
+
+accent:
+  label: Accent
+  options:
+    indigo:
+      label: Indigo
+      tokens:
+        color:
+          accent: { $value: { light: "#444ce7", dark: "#444ce7" } }
+          accent-hover: { $value: { light: "#3538cd", dark: "#3538cd" } }
+          accent-mark: { $value: { light: "#6172f3", dark: "#6172f3" } }
+          accent-ink: { $value: { light: "#3538cd", dark: "#a4bcfd" } }
+          accent-soft: { $value: { light: "#eef4ff", dark: "#1f235b" } }
+          accent-line: { $value: { light: "#c7d7fe", dark: "#2d31a6" } }
+          on-accent: { $value: { light: "#ffffff", dark: "#ffffff" } }
+          focus: { $value: { light: "#6172f3", dark: "#8098f9" } }
+          chart-1: { $value: { light: "#444ce7", dark: "#6172f3" } }
+          chart-2: { $value: { light: "#d9772b", dark: "#d97c22" } }
+          chart-3: { $value: { light: "#2a9d74", dark: "#279e77" } }
+    moss:
+      label: Moss
+      tokens:
+        color:
+          accent: { $value: { light: "#4f7a21", dark: "#4f7a21" } }
+          accent-hover: { $value: { light: "#3f621a", dark: "#3f621a" } }
+          accent-mark: { $value: { light: "#669f2a", dark: "#669f2a" } }
+          accent-ink: { $value: { light: "#3f621a", dark: "#acdc79" } }
+          accent-soft: { $value: { light: "#f5fbee", dark: "#1a280b" } }
+          accent-line: { $value: { light: "#ceeab0", dark: "#335015" } }
+          on-accent: { $value: { light: "#ffffff", dark: "#ffffff" } }
+          focus: { $value: { light: "#4f7a21", dark: "#86cb3c" } }
+          chart-1: { $value: { light: "#4f7a21", dark: "#669f2a" } }
+          chart-2: { $value: { light: "#3a76c4", dark: "#4f86d6" } }
+          chart-3: { $value: { light: "#b0479a", dark: "#c05aa8" } }
+    teal:
+      label: Teal
+      tokens:
+        color:
+          accent: { $value: { light: "#107569", dark: "#107569" } }
+          accent-hover: { $value: { light: "#125d56", dark: "#125d56" } }
+          accent-mark: { $value: { light: "#0e9384", dark: "#15b79e" } }
+          accent-ink: { $value: { light: "#125d56", dark: "#5fe9d0" } }
+          accent-soft: { $value: { light: "#f0fdf9", dark: "#0a2926" } }
+          accent-line: { $value: { light: "#99f6e0", dark: "#134e48" } }
+          on-accent: { $value: { light: "#ffffff", dark: "#ffffff" } }
+          focus: { $value: { light: "#0e9384", dark: "#2ed3b7" } }
+          chart-1: { $value: { light: "#0e9384", dark: "#15a697" } }
+          chart-2: { $value: { light: "#d4622a", dark: "#d4622a" } }
+          chart-3: { $value: { light: "#5b6ee0", dark: "#6f7fe8" } }
+    orange:
+      label: Orange
+      tokens:
+        color:
+          accent: { $value: { light: "#b93815", dark: "#b93815" } }
+          accent-hover: { $value: { light: "#932f19", dark: "#932f19" } }
+          accent-mark: { $value: { light: "#e04f16", dark: "#ef6820" } }
+          accent-ink: { $value: { light: "#932f19", dark: "#f7b27a" } }
+          accent-soft: { $value: { light: "#fef6ee", dark: "#511c10" } }
+          accent-line: { $value: { light: "#f9dbaf", dark: "#772917" } }
+          on-accent: { $value: { light: "#ffffff", dark: "#ffffff" } }
+          focus: { $value: { light: "#e04f16", dark: "#f38744" } }
+          chart-1: { $value: { light: "#e04f16", dark: "#e0561d" } }
+          chart-2: { $value: { light: "#444ce7", dark: "#6172f3" } }
+          chart-3: { $value: { light: "#2a9d74", dark: "#279e77" } }
+
+body:
+  label: Body font
+  options:
+    hanken:
+      label: Hanken Grotesk
+      tokens:
+        font:
+          sans: { $value: "var(--font-hanken), ui-sans-serif, system-ui, sans-serif" }
+    figtree:
+      label: Figtree
+      tokens:
+        font:
+          sans: { $value: "var(--font-figtree), ui-sans-serif, system-ui, sans-serif" }
+    system:
+      label: System
+      tokens:
+        font:
+          sans: { $value: "ui-sans-serif, system-ui, sans-serif" }
+
+heading:
+  label: Heading font
+  options:
+    grotesk:
+      label: Grotesk
+      tokens:
+        font:
+          display: { $value: "var(--font-hanken), ui-sans-serif, system-ui, sans-serif" }
+        font-weight:
+          title: { $value: "600" }
+        tracking:
+          title: { $value: "-0.012em" }
+    serif:
+      label: Serif
+      tokens:
+        font:
+          display: { $value: "var(--font-newsreader), ui-serif, Georgia, serif" }
+        font-weight:
+          title: { $value: "500" }
+        tracking:
+          title: { $value: "-0.01em" }
+    mono:
+      label: Mono
+      tokens:
+        font:
+          display: { $value: "var(--font-plex-mono), ui-monospace, monospace" }
+        font-weight:
+          title: { $value: "500" }
+        tracking:
+          title: { $value: "-0.03em" }
+
+text:
+  label: Text size
+  options:
+    small:
+      label: Small
+      tokens:
+        root:
+          size: { $value: "93.75%" }
+    medium:
+      label: Medium
+      tokens:
+        root:
+          size: { $value: "100%" }
+    large:
+      label: Large
+      tokens:
+        root:
+          size: { $value: "112.5%" }
+
+corners:
+  label: Corners
+  options:
+    square:
+      label: Square
+      tokens:
+        radius:
+          sm: { $value: "0px" }
+          md: { $value: "0px" }
+          lg: { $value: "0px" }
+          frame: { $value: "0px" }
+          avatar: { $value: "0px" }
+    slight:
+      label: Slight
+      tokens:
+        radius:
+          sm: { $value: "3px" }
+          md: { $value: "4px" }
+          lg: { $value: "6px" }
+          frame: { $value: "6px" }
+          avatar: { $value: "4px" }
+    soft:
+      label: Soft
+      tokens:
+        radius:
+          sm: { $value: "6px" }
+          md: { $value: "8px" }
+          lg: { $value: "12px" }
+          frame: { $value: "12px" }
+          avatar: { $value: "999px" }
+    round:
+      label: Round
+      tokens:
+        radius:
+          sm: { $value: "10px" }
+          md: { $value: "14px" }
+          lg: { $value: "20px" }
+          frame: { $value: "24px" }
+          avatar: { $value: "999px" }
+
+borders:
+  label: Borders
+  options:
+    open:
+      label: Open
+      tokens:
+        default:
+          border-width: { $value: "1px" }
+        border-width:
+          frame: { $value: "0px" }
+    framed:
+      label: Framed
+      tokens:
+        default:
+          border-width: { $value: "1px" }
+        border-width:
+          frame: { $value: "1px" }
+    heavy:
+      label: Heavy
+      tokens:
+        default:
+          border-width: { $value: "2px" }
+        border-width:
+          frame: { $value: "2px" }
+
+shadows:
+  label: Shadows
+  options:
+    flat:
+      label: Flat
+      tokens:
+        shadow:
+          control: { $value: "0 0 0 transparent" }
+          frame: { $value: "0 0 0 transparent" }
+          raised: { $value: "0 0 0 1px var(--ds-color-line-control)" }
+          dialog: { $value: "0 0 0 1px var(--ds-color-line-control)" }
+    soft:
+      label: Soft
+      tokens:
+        shadow:
+          control: { $value: "0 1px 2px light-dark(rgb(0 0 0 / 0.05), transparent)" }
+          frame: { $value: "0 1px 3px light-dark(rgb(0 0 0 / 0.06), transparent)" }
+          raised: { $value: "0 8px 20px -6px light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.6))" }
+          dialog: { $value: "0 24px 48px -12px light-dark(rgb(0 0 0 / 0.22), rgb(0 0 0 / 0.7))" }
+    lifted:
+      label: Lifted
+      tokens:
+        shadow:
+          control: { $value: "0 2px 4px -1px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.4))" }
+          frame: { $value: "0 20px 48px -24px light-dark(rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.8))" }
+          raised: { $value: "0 16px 36px -10px light-dark(rgb(0 0 0 / 0.26), rgb(0 0 0 / 0.75))" }
+          dialog: { $value: "0 36px 72px -18px light-dark(rgb(0 0 0 / 0.36), rgb(0 0 0 / 0.85))" }
+
+density:
+  label: Density
+  options:
+    compact:
+      label: Compact
+      tokens:
+        spacing:
+          control: { $value: "2rem" }
+          row: { $value: "2.5rem" }
+    regular:
+      label: Regular
+      tokens:
+        spacing:
+          control: { $value: "2.25rem" }
+          row: { $value: "3.25rem" }
+    roomy:
+      label: Roomy
+      tokens:
+        spacing:
+          control: { $value: "2.625rem" }
+          row: { $value: "4rem" }
+
+gap:
+  label: Panel gap
+  options:
+    thin:
+      label: Thin
+      tokens:
+        spacing:
+          inset: { $value: "0.375rem" }
+    regular:
+      label: Regular
+      tokens:
+        spacing:
+          inset: { $value: "0.75rem" }
+    wide:
+      label: Wide
+      tokens:
+        spacing:
+          inset: { $value: "1.25rem" }
