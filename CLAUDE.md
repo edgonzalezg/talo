@@ -10,7 +10,8 @@ Multitenant SaaS dashboard with sample data and no backend. Read `docs/design.md
 |---|---|
 | `pnpm dev` | App on :3000; also builds tokens and copies the map worker |
 | `pnpm typecheck` · `pnpm lint` | Both must be clean |
-| `pnpm test:unit` · `pnpm test:e2e` | Vitest; Playwright against a production build |
+| `pnpm test:unit` · `pnpm test:stories` | Vitest unit tests; Storybook browser `play` and a11y checks |
+| `pnpm test:e2e` · `pnpm test:visual` | Playwright against a production build; visual snapshot suite |
 | `pnpm docker:up` | Production container on :3000 |
 
 ## Folders
@@ -32,7 +33,8 @@ The flow goes one way: `app → shell → features → shared`. ESLint enforces 
 
 ## Rules
 
-- No loose files: each file lives in the folder of its role. A shared component is `src/shared/ui/<name>/index.tsx`.
+- No loose files: each file lives in the folder of its role. A shared component is `src/shared/ui/<name>/index.tsx`, with its story beside it as `index.stories.tsx`.
+- Stories carry `play` tests and must pass `@storybook/addon-a11y` (`test: "error"`).
 - Tests go in `src/__tests__/unit/<feature>/<subject>.test.ts` or `src/__tests__/e2e/specs`, and import through `@/`. Never create another `__tests__` folder.
 - Only root files that tools require at the root may stay there.
 - Code, comments and interface text in English. Comments take one line. Functions and components have TSDoc.
@@ -40,6 +42,9 @@ The flow goes one way: `app → shell → features → shared`. ESLint enforces 
 - Forms use React Hook Form with Zod. State uses Zustand; workspace data uses `createTenantStore`, so it never mixes.
 - Links inside a workspace use `WorkspaceLink`.
 - Dates come from `sampleNow()`, never from the real clock, so server and browser render the same.
-- React Compiler is on: no `setState` in effects and no mutation of state.
-- A new app needs its feature folder, a route, an entry in `src/shell/navigation` and a row in `src/__tests__/e2e/support/routes.ts`.
+- React Compiler is on: no `setState` in effects, no mutation of state, and no `Date.now()` in render or form submit handlers (use `crypto.randomUUID()` for new client IDs).
+- Next.js 16 route boundaries: `error.tsx` takes `{ error: unknown; retry: () => void }`, `loading.tsx` uses `Skeleton`, and `forbidden.tsx` works with `experimental.authInterrupts` and `forbidden()`.
+- Note: in `next dev`, Next.js 16.5's dev-only `NavigationPromisesContext` inside `usePathname()`/`useSearchParams()` can emit React 19's `conditional-use-of-use` warning when a transition suspends; production builds strip that branch. Do not chase it inside feature code.
+- A new app needs its feature folder, a route, an entry in `src/shell/navigation`, a row in `src/__tests__/e2e/support/routes.ts` and updated visual baselines (`playwright test -c config/playwright.config.ts --project visual --update-snapshots`).
+- Do not stack consecutive horizontal bars (`Progress`, `Stepper`, `Slider`) or stretch repeated sliders across full-width panes; follow the restraint rules in `docs/design.md`.
 - Do not edit `src/shared/theme/generated`; change the YAML in `src/design` and run `pnpm tokens`.
