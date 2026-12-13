@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import { type ColorScheme, usePreferences } from "./preferences";
 
 /** Returns the scheme on screen, resolving the system setting. */
@@ -9,15 +10,23 @@ export function getVisibleScheme() {
 
 /** Changes the color scheme, opening it as a circle from `origin` where supported. */
 export function revealScheme(scheme: ColorScheme, origin: Element) {
-  const apply = () => usePreferences.getState().setScheme(scheme);
+  const apply = () => flushSync(() => usePreferences.getState().setScheme(scheme));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (still || !document.startViewTransition) return apply();
+  if (still || typeof document.startViewTransition !== "function") {
+    apply();
+    return;
+  }
 
   const { left, top, width, height } = origin.getBoundingClientRect();
   const { style } = document.documentElement;
   style.setProperty("--reveal-x", `${left + width / 2}px`);
   style.setProperty("--reveal-y", `${top + height / 2}px`);
-  document.startViewTransition({ update: apply, types: ["scheme"] });
+
+  try {
+    document.startViewTransition({ update: apply, types: ["scheme"] });
+  } catch {
+    apply();
+  }
 }
 
 /** Flips between light and dark from the control that was pressed. */
