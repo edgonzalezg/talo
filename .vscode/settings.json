@@ -40,5 +40,9 @@
     "pnpm-lock.yaml": true,
     "src/shared/theme/generated": true,
     "public/maplibre": true
-  }
+  },
+  "editor.smoothScrolling": true,
+  "editor.cursorSmoothCaretAnimation": "on",
+  "workbench.list.smoothScrolling": true,
+  "terminal.integrated.smoothScrolling": true
 }
