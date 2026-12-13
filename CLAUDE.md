@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# Northfold
+# Talo
 
 Multitenant SaaS dashboard with sample data and no backend. Read `docs/design.md` before any visual work and `docs/todo.md` before proposing features.
 

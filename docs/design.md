@@ -14,7 +14,7 @@ The base is [Synergy](https://synergy-platform.vercel.app/): a floating sidebar 
 
 ## Themes
 
-`src/design/themes/*.yaml` holds complete designs: `synergy`, `harbor`, `ink` and `moss`. `semantic.yaml` maps them to roles, and `options.yaml` holds the traits a person can change: accent, headings, corners, borders, shadows and density.
+`src/design/themes/*.yaml` holds complete designs: `synergy`, `obsidian`, `slate`, `carbon`, `meridian`, `harbor`, `ink` and `moss`. `semantic.yaml` maps them to roles, and `options.yaml` holds the traits a person can change: accent, headings, corners, borders, shadows and density.
 
 - Use tokens through Tailwind classes such as `bg-surface`, `text-ink-subtle`, `border-line` and `rounded-md`. Never write a raw color.
 - Check every screen in light and dark and in at least two themes.
