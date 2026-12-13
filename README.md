@@ -183,6 +183,12 @@ pnpm cf:deploy
 
 ---
 
+## Contributing
+
+Contributions are welcome. Read the [contributing guide](.github/CONTRIBUTING.md) and the [code of conduct](.github/CODE_OF_CONDUCT.md). Report security problems [in private](.github/SECURITY.md).
+
+---
+
 ## Support
 
 Talo is free. If it saves you time, you can [buy me a coffee](https://buymeacoffee.com/edggdev).
