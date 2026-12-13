@@ -1,5 +1,7 @@
 .git
 .next
+.open-next
+.wrangler
 .references
 .env*
 node_modules

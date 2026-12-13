@@ -19,7 +19,10 @@
     "storybook": "pnpm tokens && storybook dev -c config/storybook -p 6006",
     "build-storybook": "pnpm tokens && storybook build -c config/storybook",
     "docker:up": "docker compose -f docker/compose.yaml up --build -d",
-    "docker:down": "docker compose -f docker/compose.yaml down"
+    "docker:down": "docker compose -f docker/compose.yaml down",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "pnpm cf:build && opennextjs-cloudflare preview",
+    "cf:deploy": "pnpm cf:build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.120",
@@ -62,6 +65,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.21.0",
     "@playwright/test": "^1.66.0",
     "@storybook/addon-a11y": "^11.0.5",
     "@storybook/addon-docs": "^11.0.5",
@@ -87,6 +91,7 @@
     "typescript": "^5",
     "vite": "latest",
     "vitest": "^4",
+    "wrangler": "^4.173.1",
     "yaml": "^2.9.1"
   },
   "packageManager": "pnpm@12.12.1"

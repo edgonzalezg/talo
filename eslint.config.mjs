@@ -54,6 +54,8 @@ const eslintConfig = defineConfig([
   architecture,
   globalIgnores([
     ".next/**",
+    ".open-next/**",
+    ".wrangler/**",
     "out/**",
     "build/**",
     "storybook-static/**",
