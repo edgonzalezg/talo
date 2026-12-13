@@ -1,0 +1,99 @@
+# Carbon: precision fintech noir with near-black surfaces and emerald accent.
+meta:
+  id: carbon
+  name: Carbon
+  description: Near-black surfaces, high-contrast emerald accent and crisp corners.
+
+ramp:
+  accent:
+    50: { $value: "#ecfdf5" }
+    200: { $value: "#a7f3d0" }
+    300: { $value: "#6ee7b7" }
+    400: { $value: "#34d399" }
+    500: { $value: "#10b981" }
+    600: { $value: "#059669" }
+    700: { $value: "#047857" }
+    800: { $value: "#065f46" }
+    950: { $value: "#052e22" }
+  light:
+    50: { $value: "#f8faf9" }
+    100: { $value: "#f0f4f2" }
+    200: { $value: "#dce3e0" }
+    300: { $value: "#c1ccc7" }
+    600: { $value: "#495651" }
+    700: { $value: "#303b37" }
+    800: { $value: "#19211e" }
+    900: { $value: "#0b1210" }
+  dark:
+    50: { $value: "#ffffff" }
+    300: { $value: "#d4dcd8" }
+    400: { $value: "#9aa6a0" }
+    700: { $value: "#38414a" }
+    800: { $value: "#242a30" }
+    900: { $value: "#12161a" }
+    950: { $value: "#0a0c0e" }
+
+color:
+  $type: color
+  canvas:
+    $value: { light: "{ramp.light.100}", dark: "#020304" }
+  accent:
+    $value: { light: "{ramp.accent.700}", dark: "{ramp.accent.600}" }
+  accent-hover:
+    $value: { light: "{ramp.accent.800}", dark: "{ramp.accent.700}" }
+  accent-mark:
+    $value: { light: "{ramp.accent.600}", dark: "{ramp.accent.400}" }
+  accent-ink:
+    $value: { light: "{ramp.accent.700}", dark: "{ramp.accent.300}" }
+  accent-soft:
+    $value: { light: "{ramp.accent.50}", dark: "{ramp.accent.950}" }
+  accent-line:
+    $value: { light: "{ramp.accent.200}", dark: "{ramp.accent.800}" }
+  on-accent:
+    $value: { light: "#ffffff", dark: "#ffffff" }
+  focus:
+    $value: { light: "{ramp.accent.600}", dark: "{ramp.accent.400}" }
+  chart-1:
+    $value: { light: "#059669", dark: "#34d399" }
+  chart-2:
+    $value: { light: "#2563eb", dark: "#60a5fa" }
+  chart-3:
+    $value: { light: "#d97706", dark: "#fbbf24" }
+
+radius:
+  sm: { $value: "4px" }
+  md: { $value: "6px" }
+  lg: { $value: "8px" }
+  frame: { $value: "6px" }
+  avatar: { $value: "6px" }
+
+default:
+  border-width: { $value: "1px" }
+
+border-width:
+  frame: { $value: "1px" }
+
+shadow:
+  control: { $value: "0 0 0 transparent" }
+  frame: { $value: "0 0 0 transparent" }
+  raised: { $value: "0 10px 24px -8px light-dark(rgb(11 18 16 / 0.16), rgb(0 0 0 / 0.8))" }
+  dialog: { $value: "0 24px 48px -12px light-dark(rgb(11 18 16 / 0.24), rgb(0 0 0 / 0.9))" }
+
+spacing:
+  control: { $value: "2.125rem" }
+  row: { $value: "3rem" }
+  inset: { $value: "0.625rem" }
+
+font:
+  sans: { $value: "var(--font-hanken), ui-sans-serif, system-ui, sans-serif" }
+  display: { $value: "var(--font-hanken), ui-sans-serif, system-ui, sans-serif" }
+  mono: { $value: "var(--font-plex-mono), ui-monospace, monospace" }
+
+font-weight:
+  title: { $value: "600" }
+
+tracking:
+  title: { $value: "-0.02em" }
+
+root:
+  size: { $value: "100%" }

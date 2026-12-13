@@ -1,0 +1,99 @@
+# Slate: structured corporate steel with royal blue accent and crisp borders.
+meta:
+  id: slate
+  name: Slate
+  description: Corporate steel neutrals, royal blue accent and structured hairlines.
+
+ramp:
+  accent:
+    50: { $value: "#eff6ff" }
+    200: { $value: "#bfdbfe" }
+    300: { $value: "#93c5fd" }
+    400: { $value: "#60a5fa" }
+    500: { $value: "#2563eb" }
+    600: { $value: "#1d4ed8" }
+    700: { $value: "#1e40af" }
+    800: { $value: "#1e3a8a" }
+    950: { $value: "#11224d" }
+  light:
+    50: { $value: "#f8fafc" }
+    100: { $value: "#eef2f7" }
+    200: { $value: "#dbe3ee" }
+    300: { $value: "#c1cddc" }
+    600: { $value: "#475569" }
+    700: { $value: "#334155" }
+    800: { $value: "#1e293b" }
+    900: { $value: "#0f172a" }
+  dark:
+    50: { $value: "#f8fafc" }
+    300: { $value: "#cbd5e1" }
+    400: { $value: "#94a3b8" }
+    700: { $value: "#38465d" }
+    800: { $value: "#232e42" }
+    900: { $value: "#111827" }
+    950: { $value: "#0a0f1a" }
+
+color:
+  $type: color
+  canvas:
+    $value: { light: "{ramp.light.100}", dark: "#04070d" }
+  accent:
+    $value: { light: "{ramp.accent.600}", dark: "{ramp.accent.500}" }
+  accent-hover:
+    $value: { light: "{ramp.accent.700}", dark: "{ramp.accent.600}" }
+  accent-mark:
+    $value: { light: "{ramp.accent.500}", dark: "{ramp.accent.400}" }
+  accent-ink:
+    $value: { light: "{ramp.accent.700}", dark: "{ramp.accent.300}" }
+  accent-soft:
+    $value: { light: "{ramp.accent.50}", dark: "{ramp.accent.950}" }
+  accent-line:
+    $value: { light: "{ramp.accent.200}", dark: "{ramp.accent.800}" }
+  on-accent:
+    $value: { light: "#ffffff", dark: "#ffffff" }
+  focus:
+    $value: { light: "{ramp.accent.500}", dark: "{ramp.accent.400}" }
+  chart-1:
+    $value: { light: "#1d4ed8", dark: "#60a5fa" }
+  chart-2:
+    $value: { light: "#0f766e", dark: "#2dd4bf" }
+  chart-3:
+    $value: { light: "#b45309", dark: "#fbbf24" }
+
+radius:
+  sm: { $value: "4px" }
+  md: { $value: "6px" }
+  lg: { $value: "8px" }
+  frame: { $value: "8px" }
+  avatar: { $value: "999px" }
+
+default:
+  border-width: { $value: "1px" }
+
+border-width:
+  frame: { $value: "1px" }
+
+shadow:
+  control: { $value: "0 1px 2px light-dark(rgb(15 23 42 / 0.06), transparent)" }
+  frame: { $value: "0 1px 2px light-dark(rgb(15 23 42 / 0.05), transparent)" }
+  raised: { $value: "0 8px 20px -6px light-dark(rgb(15 23 42 / 0.16), rgb(0 0 0 / 0.7))" }
+  dialog: { $value: "0 24px 48px -12px light-dark(rgb(15 23 42 / 0.25), rgb(0 0 0 / 0.8))" }
+
+spacing:
+  control: { $value: "2.25rem" }
+  row: { $value: "3.125rem" }
+  inset: { $value: "0.75rem" }
+
+font:
+  sans: { $value: "var(--font-hanken), ui-sans-serif, system-ui, sans-serif" }
+  display: { $value: "var(--font-hanken), ui-sans-serif, system-ui, sans-serif" }
+  mono: { $value: "var(--font-plex-mono), ui-monospace, monospace" }
+
+font-weight:
+  title: { $value: "600" }
+
+tracking:
+  title: { $value: "-0.015em" }
+
+root:
+  size: { $value: "100%" }

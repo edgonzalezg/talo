@@ -14,6 +14,10 @@ const variantByAccent: Record<string, BorderBeamColorVariant> = {
   teal: "ice",
   orange: "sunset",
   synergy: "ocean",
+  obsidian: "ocean",
+  slate: "ocean",
+  carbon: "forest",
+  meridian: "sunset",
   harbor: "ice",
   ink: "mono",
 };

@@ -1,0 +1,102 @@
+# Obsidian: executive Synergy with pure-black dark canvas and high-contrast ink.
+meta:
+  id: obsidian
+  name: Obsidian
+  description: Pure-black executive dark mode, cobalt accent and crisp high contrast.
+
+ramp:
+  accent:
+    25: { $value: "#f4f6ff" }
+    50: { $value: "#ebeffe" }
+    100: { $value: "#d9e1fd" }
+    200: { $value: "#b8c7fc" }
+    300: { $value: "#8fa4ff" }
+    400: { $value: "#6c84ff" }
+    500: { $value: "#4f6bff" }
+    600: { $value: "#3752e8" }
+    700: { $value: "#293fc4" }
+    800: { $value: "#23359c" }
+    900: { $value: "#1d2b7a" }
+    950: { $value: "#121a4a" }
+  light:
+    50: { $value: "#f8f9fb" }
+    100: { $value: "#f0f2f6" }
+    200: { $value: "#dfe3eb" }
+    300: { $value: "#c5ccd8" }
+    600: { $value: "#495160" }
+    700: { $value: "#313744" }
+    800: { $value: "#1b202b" }
+    900: { $value: "#0d1118" }
+  dark:
+    50: { $value: "#ffffff" }
+    300: { $value: "#d6dbe4" }
+    400: { $value: "#a0a8b8" }
+    700: { $value: "#3b4252" }
+    800: { $value: "#262b35" }
+    900: { $value: "#111318" }
+    950: { $value: "#090a0d" }
+
+color:
+  $type: color
+  canvas:
+    $value: { light: "{ramp.light.100}", dark: "#000000" }
+  accent:
+    $value: { light: "{ramp.accent.600}", dark: "{ramp.accent.500}" }
+  accent-hover:
+    $value: { light: "{ramp.accent.700}", dark: "{ramp.accent.600}" }
+  accent-mark:
+    $value: { light: "{ramp.accent.500}", dark: "{ramp.accent.400}" }
+  accent-ink:
+    $value: { light: "{ramp.accent.700}", dark: "{ramp.accent.300}" }
+  accent-soft:
+    $value: { light: "{ramp.accent.50}", dark: "{ramp.accent.950}" }
+  accent-line:
+    $value: { light: "{ramp.accent.200}", dark: "{ramp.accent.800}" }
+  on-accent:
+    $value: { light: "#ffffff", dark: "#ffffff" }
+  focus:
+    $value: { light: "{ramp.accent.500}", dark: "{ramp.accent.300}" }
+  chart-1:
+    $value: { light: "#3752e8", dark: "#6c84ff" }
+  chart-2:
+    $value: { light: "#d9772b", dark: "#f09040" }
+  chart-3:
+    $value: { light: "#15803d", dark: "#34d399" }
+
+radius:
+  sm: { $value: "6px" }
+  md: { $value: "8px" }
+  lg: { $value: "12px" }
+  frame: { $value: "12px" }
+  avatar: { $value: "999px" }
+
+default:
+  border-width: { $value: "1px" }
+
+border-width:
+  frame: { $value: "1px" }
+
+shadow:
+  control: { $value: "0 1px 2px light-dark(rgb(13 17 24 / 0.06), transparent)" }
+  frame: { $value: "0 1px 2px light-dark(rgb(13 17 24 / 0.05), transparent), 0 10px 24px -18px light-dark(rgb(13 17 24 / 0.16), rgb(0 0 0 / 0.7))" }
+  raised: { $value: "0 8px 20px -6px light-dark(rgb(13 17 24 / 0.16), rgb(0 0 0 / 0.85))" }
+  dialog: { $value: "0 24px 48px -12px light-dark(rgb(13 17 24 / 0.24), rgb(0 0 0 / 0.9))" }
+
+spacing:
+  control: { $value: "2.25rem" }
+  row: { $value: "3.25rem" }
+  inset: { $value: "0.75rem" }
+
+font:
+  sans: { $value: "var(--font-hanken), ui-sans-serif, system-ui, sans-serif" }
+  display: { $value: "var(--font-hanken), ui-sans-serif, system-ui, sans-serif" }
+  mono: { $value: "var(--font-plex-mono), ui-monospace, monospace" }
+
+font-weight:
+  title: { $value: "600" }
+
+tracking:
+  title: { $value: "-0.015em" }
+
+root:
+  size: { $value: "100%" }
