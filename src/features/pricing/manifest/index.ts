@@ -4,7 +4,7 @@ import type { AppManifest } from "@/shared/lib/app-manifest";
 export const pricingManifest: AppManifest = {
   id: "pricing",
   title: "Pricing",
-  description: "Transparent workspace plans, seat estimator and billing FAQ.",
+  description: "What each plan costs for a team of your size.",
   href: "/pricing",
   icon: TagIcon,
 };

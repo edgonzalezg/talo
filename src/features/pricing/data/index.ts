@@ -7,8 +7,6 @@ export interface PricingTier {
   monthlyBase: number;
   perSeat: number;
   includedSeats: number;
-  storage: string;
-  recommended?: boolean;
   features: readonly string[];
 }
 
@@ -20,7 +18,6 @@ export const pricingTiers: readonly PricingTier[] = [
     monthlyBase: 29,
     perSeat: 8,
     includedSeats: 3,
-    storage: "20 GB",
     features: [
       "Up to 3 included seats",
       "20 GB encrypted file vault",
@@ -35,8 +32,6 @@ export const pricingTiers: readonly PricingTier[] = [
     monthlyBase: 89,
     perSeat: 12,
     includedSeats: 12,
-    storage: "100 GB",
-    recommended: true,
     features: [
       "Up to 12 included seats",
       "100 GB encrypted file vault",
@@ -51,7 +46,6 @@ export const pricingTiers: readonly PricingTier[] = [
     monthlyBase: 240,
     perSeat: 16,
     includedSeats: 50,
-    storage: "1 TB",
     features: [
       "Up to 50 included seats",
       "1 TB vault with retention policies",
