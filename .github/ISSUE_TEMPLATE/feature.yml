@@ -1,0 +1,24 @@
+name: Proposal
+description: A new app, component, theme or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: The need
+      description: What you cannot do today, and who needs it.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: The proposal
+      description: How it would work. Sketches help.
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Your help
+      options:
+        - label: I want to work on this

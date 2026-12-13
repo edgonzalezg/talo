@@ -1,0 +1,37 @@
+name: Bug
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens
+      description: What you see and what you expected. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce it
+      placeholder: |
+        1. Open /talo/board
+        2. Drag a card to Done
+        3. Reload the page
+    validations:
+      required: true
+  - type: dropdown
+    id: place
+    attributes:
+      label: Where it happens
+      options:
+        - talo.edggdev.cloud
+        - Local development
+        - Docker
+        - Another deployment
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, system and theme
+      placeholder: Chrome 160, macOS, Obsidian in dark
